@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import settings from '../data/settings.json';
-import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO, onePrice, types, options, included, extras, customQuote, terms } from '../data/pricing-data';
+import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT, ROUND2_LATER, onePrice, types, options, included, extras, customQuote, terms } from '../data/pricing-data';
 ---
 <BaseLayout
   title="ค่าบริการตรวจบ้าน ตรวจคอนโด | คำนวณราคา + ใบเสนอราคา PDF | WHAT THE HOUSE"
-  description="อัตราค่าบริการตรวจรับบ้านและคอนโดเชียงใหม่ คอนโดเริ่มต้น 3,000 บาท บ้านเริ่มต้น 5,000 บาท คำนวณราคาตามพื้นที่และดาวน์โหลดใบเสนอราคา PDF ได้ทันที | Home Inspection Pricing Chiang Mai"
+  description="อัตราค่าบริการตรวจรับบ้านและคอนโดเชียงใหม่ คอนโดเริ่มต้น 2,500 บาท บ้านเริ่มต้น 5,000 บาท คำนวณราคาตามพื้นที่และดาวน์โหลดใบเสนอราคา PDF ได้ทันที | Home Inspection Pricing Chiang Mai"
 >
   <Header />
   <main>
@@ -200,7 +200,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO, onePrice,
                     <tr>
                       <td><span class="lang-th">{r.th}</span><span class="lang-en">{r.en}</span></td>
                       <td class="price-cell">{r.price ? `${r.price.toLocaleString()} ฿` : <span><span class="lang-th">ประเมินราคา</span><span class="lang-en">Quote</span></span>}</td>
-                      <td class="price-cell price-alt">{r.price ? `${onePrice(r.price)!.toLocaleString()} ฿` : '—'}</td>
+                      <td class="price-cell price-alt">{r.price ? `${onePrice(r.price, t.id)!.toLocaleString()} ฿` : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -378,7 +378,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO, onePrice,
 [hidden] { display: none !important; }
 
 /* ── type buttons ── */
-.type-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.type-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .type-btn {
   display: flex; flex-direction: column; align-items: center; gap: 7px;
   padding: 15px 8px; border: 2px solid var(--line); border-radius: var(--radius-sm);
@@ -558,7 +558,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO, onePrice,
   #quoteDoc[data-lang="th"] .qd-en { display: none !important; }
 </style>
 
-<script define:vars={{ types, options, VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO }}>
+<script define:vars={{ types, options, VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT, ROUND2_LATER }}>
   (function () {
     const areaInput   = document.getElementById('calcArea');
     const resultPrice = document.getElementById('resultPrice');
@@ -581,12 +581,13 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO, onePrice,
     const baht = (n) => n.toLocaleString('en-US');
     // derived prices are rounded UP to a whole 500 (exact multiples stay as-is)
     const roundUp500 = (n) => Math.ceil(n / 500) * 500;
-    // buying round 2 after the single-round package = 30% of the 2-round price
-    const round2Later = (twoRoundPrice) => roundUp500(twoRoundPrice * ROUND2_LATER_RATIO);
+    // buying round 2 after the single-round package = a fixed fee per property type
+    const round2Later = (c) => ROUND2_LATER[c.type.id];
 
     // show only the options that apply to the selected property type
     function syncOptions() {
-      optStep.hidden = !propType;
+      // hide the whole step when the chosen type has no add-ons (e.g. condo)
+      optStep.hidden = !propType || !options.some((o) => o.for.includes(propType));
       optLabels.forEach((el) => {
         const applies = !!propType && (el.dataset.for || '').split(',').includes(propType);
         el.hidden = !applies;
@@ -609,9 +610,9 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO, onePrice,
         return { quote: true, type, tier, checked, sqm };
       }
 
-      // the tables are the 2-round price; the single-round package is a % of it
+      // the tables are the 2-round price; the single-round package is a fixed amount less
       const twoRound = tier.price;
-      const base = pkg === 'one' ? roundUp500(twoRound * ROUND1_RATIO) : twoRound;
+      const base = pkg === 'one' ? twoRound - ROUND1_DISCOUNT[type.id] : twoRound;
       const pkgTh = pkg === 'one' ? 'ตรวจรอบเดียว' : 'ตรวจ 2 รอบ';
       const pkgEn = pkg === 'one' ? 'single round' : '2 rounds';
       const lines = [{
@@ -681,7 +682,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO, onePrice,
 
       // single round: show honestly what adding round 2 later would cost
       if (current.pkg === 'one') {
-        const later = round2Later(current.twoRoundTotal);
+        const later = round2Later(current);
         const sum = current.total + later;
         // compare against the 2-round package WITH the same surcharges, not the bare tier price
         const extra = sum - current.twoRoundTotal;
@@ -746,7 +747,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, ROUND2_LATER_RATIO, onePrice,
       const notes = [];
       if (VAT_NOTE) notes.push(en ? VAT_NOTE.en : VAT_NOTE.th);
       if (current.pkg === 'one') {
-        const later = round2Later(current.twoRoundTotal);
+        const later = round2Later(current);
         notes.push(en
           ? `Single-round package (re-inspection not included) · adding the re-inspection later costs ${money(later)}`
           : `แพ็กเกจตรวจรอบเดียว (ไม่รวมรอบแก้ไข) · หากเพิ่มรอบแก้ไขภายหลัง คิดเพิ่ม ${money(later)}`);
