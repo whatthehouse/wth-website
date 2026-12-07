@@ -5,9 +5,7 @@ import Footer from '../components/Footer.astro';
 import settings from '../data/settings.json';
 import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, types, options, included, terms } from '../data/pricing-data';
 
-// Partner discount by region — applied to the whole quote total.
-// Chiang Mai partners: 20% off · Bangkok partners: 10% off.
-const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
+// Partner discount — a flat 10% off the whole quote total, every province.
 ---
 <BaseLayout
   title="ใบเสนอราคาพันธมิตร (ภายใน) | WHAT THE HOUSE"
@@ -23,7 +21,7 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
         <p class="breadcrumb"><a href="/">หน้าแรก</a> / <span class="lang-th">ราคาพันธมิตร</span><span class="lang-en">Partner</span></p>
         <span class="eyebrow"><span class="lang-th">สำหรับพันธมิตรเท่านั้น</span><span class="lang-en">Partners only</span></span>
         <h1><span class="lang-th">ใบเสนอราคาพันธมิตร</span><span class="lang-en">Partner Quotation</span></h1>
-        <p><span class="lang-th">คำนวณราคาพันธมิตร (ลดจากราคาปกติตามพื้นที่) และดาวน์โหลดใบเสนอราคา PDF ได้ทันที</span><span class="lang-en block">Calculate partner pricing (discounted from the standard rate by region) and download a PDF quotation instantly.</span></p>
+        <p><span class="lang-th">คำนวณราคาพันธมิตร (ลด 10% จากราคาปกติ) และดาวน์โหลดใบเสนอราคา PDF ได้ทันที</span><span class="lang-en block">Calculate partner pricing (10% off the standard rate) and download a PDF quotation instantly.</span></p>
       </div>
     </section>
 
@@ -34,12 +32,12 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
           <div class="calc-box">
             <div class="partner-banner">
               <b><span class="lang-th">โหมดพันธมิตร (Partner)</span><span class="lang-en">Partner mode</span></b>
-              <span class="lang-th">ราคาบนหน้านี้เป็นราคาพันธมิตร ลดจากราคาปกติตามพื้นที่ · หน้านี้เป็นลิงก์ภายใน ไม่เผยแพร่ทั่วไป</span>
-              <span class="lang-en block">Prices here are partner rates, discounted by region · this is a private internal link, not listed publicly.</span>
+              <span class="lang-th">ราคาบนหน้านี้เป็นราคาพันธมิตร ลด 10% จากราคาปกติทุกจังหวัด · หน้านี้เป็นลิงก์ภายใน ไม่เผยแพร่ทั่วไป</span>
+              <span class="lang-en block">Prices here are partner rates, 10% off the standard rate in every province · this is a private internal link, not listed publicly.</span>
             </div>
 
             <h2 class="calc-title"><span class="lang-th">คำนวณราคาและออกใบเสนอราคา</span><span class="lang-en">Calculate & get a quotation</span></h2>
-            <p class="calc-sub"><span class="lang-th">เลือกประเภททรัพย์ กรอกพื้นที่ใช้สอย เลือกเงื่อนไข แล้วเลือกพื้นที่พันธมิตร</span><span class="lang-en block">Pick the property type, enter the area, tick any conditions, then choose the partner region.</span></p>
+            <p class="calc-sub"><span class="lang-th">เลือกประเภททรัพย์ กรอกพื้นที่ใช้สอย แล้วเลือกเงื่อนไขที่ตรงกับหน้างาน</span><span class="lang-en block">Pick the property type, enter the area, then tick any conditions that apply.</span></p>
 
             <!-- 1. type -->
             <div class="calc-step">
@@ -100,27 +98,6 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
                     </span>
                   </label>
                 ))}
-              </div>
-            </div>
-
-            <!-- 5. partner region → discount -->
-            <div class="calc-step">
-              <label class="calc-label"><span class="lang-th">5. พื้นที่พันธมิตร</span><span class="lang-en">5. Partner region</span></label>
-              <div class="area-btns">
-                <label class="area-radio">
-                  <input type="radio" name="location" value="cm" checked />
-                  <span>
-                    <span class="lang-th">เชียงใหม่</span><span class="lang-en">Chiang Mai</span>
-                    <small class="lang-th"> (ส่วนลดพันธมิตร 20%)</small><small class="lang-en"> (20% partner discount)</small>
-                  </span>
-                </label>
-                <label class="area-radio">
-                  <input type="radio" name="location" value="bkk" />
-                  <span>
-                    <span class="lang-th">กรุงเทพฯ</span><span class="lang-en">Bangkok</span>
-                    <small class="lang-th"> (ส่วนลดพันธมิตร 10%)</small><small class="lang-en"> (10% partner discount)</small>
-                  </span>
-                </label>
               </div>
             </div>
 
@@ -279,7 +256,7 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
 .partner-banner b { display: block; color: var(--green-bright); margin-bottom: 3px; }
 
 /* ── type buttons ── */
-.type-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.type-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .type-btn {
   display: flex; flex-direction: column; align-items: center; gap: 7px;
   padding: 15px 8px; border: 2px solid var(--line); border-radius: var(--radius-sm);
@@ -410,7 +387,7 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
   #quoteDoc[data-lang="th"] .qd-en { display: none !important; }
 </style>
 
-<script define:vars={{ types, options, VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, PARTNER_DISCOUNTS }}>
+<script define:vars={{ types, options, VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO }}>
   (function () {
     const areaInput   = document.getElementById('calcArea');
     const resultPrice = document.getElementById('resultPrice');
@@ -418,19 +395,17 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
     const breakdown   = document.getElementById('breakdown');
     const typeBtns    = document.querySelectorAll('.type-btn');
     const optLabels   = Array.from(document.querySelectorAll('.opt'));
-    const locRadios   = document.querySelectorAll('input[name="location"]');
     const pkgRadios   = document.querySelectorAll('input[name="pkg"]');
 
     const optStep = document.getElementById('optStep');
     let propType = null;
-    let location = 'cm';   // partner region: 'cm' (20%) or 'bkk' (10%)
+    const PARTNER_DISCOUNT = 0.10;   // flat partner discount, every province
     let pkg = 'two';
     let current = null;
 
     const isEn = () => document.body.classList.contains('en');
     const baht = (n) => n.toLocaleString('en-US');
     const roundUp500 = (n) => Math.ceil(n / 500) * 500;
-    const regionName = (loc, en) => loc === 'bkk' ? (en ? 'Bangkok' : 'กรุงเทพฯ') : (en ? 'Chiang Mai' : 'เชียงใหม่');
 
     function syncOptions() {
       optStep.hidden = !propType;
@@ -479,7 +454,7 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
       });
 
       // partner discount off the whole total
-      const discountRate = PARTNER_DISCOUNTS[location] || 0;
+      const discountRate = PARTNER_DISCOUNT;
       const discount = Math.round(total * discountRate);
       const net = total - discount;
 
@@ -521,7 +496,7 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
       // discount line
       const dLi = document.createElement('li');
       dLi.className = 'bd-discount';
-      dLi.innerHTML = `<span>${en ? `Partner discount (${regionName(location, true)} ${pct}%)` : `ส่วนลดพันธมิตร (${regionName(location, false)} ${pct}%)`}</span><b>−${baht(current.discount)} ฿</b>`;
+      dLi.innerHTML = `<span>${en ? `Partner discount (${pct}%)` : `ส่วนลดพันธมิตร (${pct}%)`}</span><b>−${baht(current.discount)} ฿</b>`;
       breakdown.appendChild(dLi);
       // net line
       const nLi = document.createElement('li');
@@ -578,15 +553,15 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
       // partner discount
       const disRow = document.createElement('tr');
       disRow.className = 'qd-discount';
-      disRow.innerHTML = `<td>${en ? `Partner discount (${regionName(location, true)} ${pct}%)` : `ส่วนลดพันธมิตร (${regionName(location, false)} ${pct}%)`}</td><td class="qd-right">−${money(current.discount)}</td>`;
+      disRow.innerHTML = `<td>${en ? `Partner discount (${pct}%)` : `ส่วนลดพันธมิตร (${pct}%)`}</td><td class="qd-right">−${money(current.discount)}</td>`;
       body.appendChild(disRow);
 
       document.getElementById('qdTotal').textContent = money(current.net);
 
       const notes = [];
       notes.push(en
-        ? `Special partner rate — ${pct}% off the standard price (${regionName(location, true)})`
-        : `ราคาพิเศษสำหรับพันธมิตร — ลด ${pct}% จากราคาปกติ (พื้นที่${regionName(location, false)})`);
+        ? `Special partner rate — ${pct}% off the standard price`
+        : `ราคาพิเศษสำหรับพันธมิตร — ลด ${pct}% จากราคาปกติ`);
       if (VAT_NOTE) notes.push(en ? VAT_NOTE.en : VAT_NOTE.th);
       if (current.pkg === 'one') {
         notes.push(en
@@ -659,7 +634,6 @@ const PARTNER_DISCOUNTS = { cm: 0.20, bkk: 0.10 };
     }));
     optLabels.forEach((el) => el.querySelector('input').addEventListener('change', render));
     areaInput.addEventListener('input', render);
-    locRadios.forEach((r) => r.addEventListener('change', () => { location = r.value; render(); }));
     pkgRadios.forEach((r) => r.addEventListener('change', () => { pkg = r.value; render(); }));
     document.addEventListener('click', (e) => {
       if (e.target.closest('[data-lang-btn]')) setTimeout(render, 50);
