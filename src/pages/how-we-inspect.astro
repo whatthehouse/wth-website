@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ReportShowcase from '../components/ReportShowcase.astro';
+import { protocol, systems, severity, statuses, equipment, limitations } from '../data/inspection';
+---
+<BaseLayout
+  title="วิธีตรวจบ้านของเรา (WTH Inspection Protocol) | WHAT THE HOUSE"
+  description="ขั้นตอนตรวจบ้าน 5 ขั้นของ WHAT THE HOUSE: ตรวจ วัด วิเคราะห์ แนะนำ ตรวจซ้ำ เช็กลิสต์ 8 ระบบ เครื่องมือที่ใช้ ระดับความรุนแรง Critical / Major / Minor และขอบเขตการตรวจ | How we inspect homes in Chiang Mai"
+>
+  <Header />
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="/">หน้าแรก</a> / <span class="lang-th">วิธีตรวจของเรา</span><span class="lang-en">How we inspect</span></p>
+        <span class="eyebrow">WTH Inspection Protocol</span>
+        <h1><span class="lang-th">เราตรวจบ้านอย่างไร</span><span class="lang-en">How we inspect</span></h1>
+        <p><span class="lang-th">ทุกงานตรวจทำตามกระบวนการและเช็กลิสต์เดียวกัน คุณจึงรู้ล่วงหน้าว่าจะได้อะไร และอ่านรายงานได้ทันทีว่าต้องทำอะไรต่อ</span><span class="lang-en block">Every inspection follows the same process and checklist — so you know what to expect, and can see straight from the report what to do next.</span></p>
+      </div>
+    </section>
+
+    <!-- PROTOCOL -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="lang-th">5 ขั้นตอน</span><span class="lang-en">5 steps</span></span>
+          <h2 class="section-title"><span class="lang-th">ตรวจ วัด วิเคราะห์ แนะนำ ตรวจซ้ำ</span><span class="lang-en">Inspect. Measure. Analyze. Recommend. Verify.</span></h2>
+        </div>
+        <div class="steps">
+          {protocol.map((p, i) => (
+            <div class="step">
+              <span class="s-num">{i + 1}</span>
+              <h4><span class="lang-th">{p.th}</span><span class="lang-en">{p.en}</span></h4>
+              <p><span class="lang-th">{p.desc.th}</span><span class="lang-en block">{p.desc.en}</span></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEMS CHECKLIST -->
+    <section class="section soft" id="checklist">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="lang-th">เช็กลิสต์งานระบบ</span><span class="lang-en">Systems checklist</span></span>
+          <h2 class="section-title"><span class="lang-th">8 ระบบที่รายงานผลทุกครั้ง</span><span class="lang-en">8 systems reported on every time</span></h2>
+          <p><span class="lang-th">นอกจากจุดบกพร่องรายห้อง รายงานมีหมวดงานวิศวกรรมและระบบอาคาร ทุกหัวข้อแจ้งผล ผ่าน / ไม่ผ่าน / ไม่มี พร้อมหมายเหตุ แม้ส่วนที่ไม่พบปัญหา</span><span class="lang-en block">Alongside room-by-room findings, every report has a building engineering & systems section. Each item is marked pass, fail or N/A with remarks — even where nothing is wrong.</span></p>
+        </div>
+        <div class="sys-grid">
+          {systems.map((s) => (
+            <div class="sys">
+              <h3><span class="lang-th">{s.title.th}</span><span class="lang-en">{s.title.en}</span></h3>
+              <ul>
+                {s.items.map((it) => (
+                  <li><span class="lang-th">{it.th}</span><span class="lang-en">{it.en}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="sys-note"><span class="lang-th">หัวข้อที่ไม่มีในบ้านหลังนั้น เช่น ถังบำบัดในคอนโด หรือรางน้ำ จะระบุว่า "ไม่มี"</span><span class="lang-en">Items a property doesn't have (e.g. a septic tank in a condo, or gutters) are marked N/A.</span></p>
+      </div>
+    </section>
+
+    <!-- EQUIPMENT -->
+    <section class="section" id="equipment">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="lang-th">เครื่องมือ</span><span class="lang-en">Equipment</span></span>
+          <h2 class="section-title"><span class="lang-th">เครื่องมือที่ทีมใช้ตรวจ</span><span class="lang-en">The tools we use</span></h2>
+          <p><span class="lang-th">ใช้เพื่อยืนยันสิ่งที่ตาเห็นหรือหาสิ่งที่ตาเปล่ามองไม่เห็น ไม่ต้องรื้อหรือเจาะบ้าน</span><span class="lang-en block">Used to confirm what we see, or find what the eye can't — without opening up the house.</span></p>
+        </div>
+        <div class="eqp-grid">
+          {equipment.map((e) => (
+            <div class="eqp">
+              <div class="eqp-img"><img src={e.img} alt={e.title.th} loading="lazy" onerror="this.remove()" /></div>
+              <div class="eqp-body">
+                <h3><span class="lang-th">{e.title.th}</span><span class="lang-en">{e.title.en}</span></h3>
+                <p><span class="lang-th">{e.use.th}</span><span class="lang-en">{e.use.en}</span></p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SEVERITY + STATUS -->
+    <section class="section soft" id="severity">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="lang-th">ระดับความรุนแรง</span><span class="lang-en">Severity</span></span>
+          <h2 class="section-title"><span class="lang-th">ทุกจุดที่พบจัดเป็น 3 ระดับ</span><span class="lang-en">Every finding gets one of 3 levels</span></h2>
+        </div>
+        <div class="sev-grid">
+          {severity.map((v) => (
+            <div class={`sev sev-${v.id}`}>
+              <span class="sev-tag">{v.en}<span class="lang-th"> · {v.th}</span></span>
+              <p><span class="lang-th">{v.desc.th}</span><span class="lang-en">{v.desc.en}</span></p>
+            </div>
+          ))}
+        </div>
+        <h3 class="sub-h"><span class="lang-th">สถานะเมื่อตรวจซ้ำ</span><span class="lang-en">Status on re-inspection</span></h3>
+        <div class="st-grid">
+          {statuses.map((s) => (
+            <div class="st">
+              <b><span class="lang-th">{s.th}</span><span class="lang-en">{s.en}</span></b>
+              <span><span class="lang-th">{s.desc.th}</span><span class="lang-en">{s.desc.en}</span></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT SHOWCASE -->
+    <section class="section" id="report">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="lang-th">รายงาน</span><span class="lang-en">The report</span></span>
+          <h2 class="section-title"><span class="lang-th">หน้าตาของรายงานที่คุณจะได้รับ</span><span class="lang-en">What your report looks like</span></h2>
+          <p><span class="lang-th">ส่งเป็น PDF ภายใน 24 ชั่วโมง มีทั้งฉบับภาษาไทยและฉบับภาษาอังกฤษ</span><span class="lang-en block">Delivered as a PDF within 24 hours, in a Thai edition and an English edition.</span></p>
+        </div>
+        <ReportShowcase />
+      </div>
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section class="section soft" id="scope">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="eyebrow"><span class="lang-th">ขอบเขตการตรวจ</span><span class="lang-en">Scope &amp; limits</span></span>
+          <h2 class="section-title"><span class="lang-th">สิ่งที่การตรวจของเราไม่ครอบคลุม</span><span class="lang-en">What our inspection does not cover</span></h2>
+          <p><span class="lang-th">เราบอกขอบเขตให้ชัดตั้งแต่ต้น ข้อความเดียวกับที่ระบุในทุกรายงาน</span><span class="lang-en block">We're clear about the limits up front — the same wording appears in every report.</span></p>
+        </div>
+        <ul class="lim">
+          {limitations.map((l) => (
+            <li><span class="lang-th">{l.th}</span><span class="lang-en">{l.en}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <h2><span class="lang-th">อยากให้เราตรวจบ้านของคุณแบบนี้?</span><span class="lang-en">Want your home inspected this way?</span></h2>
+          <p><span class="lang-th">ดูราคาและคำนวณใบเสนอราคาได้ทันที หรือทักมาปรึกษาทาง LINE</span><span class="lang-en block">See prices and get an instant quote, or message us on LINE.</span></p>
+          <div class="btns">
+            <a class="btn btn-primary btn-lg" href="/pricing"><span class="lang-th">ขอใบเสนอราคาตรวจบ้าน</span><span class="lang-en">Get an Inspection Quote</span></a>
+            <a class="btn btn-ghost btn-lg" href="/services"><span class="lang-th">ดูบริการทั้งหมด</span><span class="lang-en">All services</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 820px; }
+  .sys-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .sys { background: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px; }
+  .sys h3 { font-size: 1rem; margin: 0 0 10px; color: var(--green-bright); }
+  .sys ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sys li { color: var(--grey); font-size: .86rem; line-height: 1.55; padding-left: 14px; position: relative; }
+  .sys li::before { content: "•"; position: absolute; left: 0; color: var(--green); }
+  .sys-note { text-align: center; color: var(--faint); font-size: .86rem; margin: 18px 0 0; }
+
+  .eqp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .eqp { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+  .eqp-img { aspect-ratio: 4 / 3; background: var(--panel-2); }
+  .eqp-img img { width: 100%; height: 100%; object-fit: cover; }
+  .eqp-body { padding: 16px; }
+  .eqp-body h3 { font-size: .98rem; margin: 0 0 6px; }
+  .eqp-body p { color: var(--grey); font-size: .85rem; line-height: 1.55; margin: 0; }
+
+  .sev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; }
+  .sev { background: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--sev); border-radius: var(--radius-sm); padding: 22px; }
+  .sev-critical { --sev: #E5484D; }
+  .sev-major { --sev: var(--thermal-a); }
+  .sev-minor { --sev: #E8D44D; }
+  .sev-tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sev); margin-bottom: 10px; }
+  .sev p { color: var(--heading); font-size: .95rem; margin: 0; line-height: 1.6; }
+  .sub-h { text-align: center; font-size: 1.1rem; margin: 40px 0 16px; }
+  .st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; }
+  .st { background: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px; }
+  .st b { display: block; color: var(--heading); margin-bottom: 4px; }
+  .st > span { color: var(--grey); font-size: .88rem; }
+
+  .lim { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .lim li { background: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px 16px 44px; position: relative; color: var(--body); font-size: .95rem; line-height: 1.6; }
+  .lim li::before { content: "i"; position: absolute; left: 16px; top: 16px; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--grey); color: var(--grey); font-size: .72rem; display: grid; place-items: center; font-family: var(--mono); }
+
+  @media (max-width: 980px) {
+    .sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .eqp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .sys-grid, .sev-grid, .st-grid { grid-template-columns: 1fr; }
+    .eqp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

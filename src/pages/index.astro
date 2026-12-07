@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import settings from '../data/settings.json';
+import { caseStudies } from '../data/case-studies';
 
 const projects = (await getCollection('portfolio'))
   .sort((a, b) => a.data.order - b.data.order)
@@ -14,6 +15,7 @@ const projects = (await getCollection('portfolio'))
     area: { th: p.data.areaTh, en: p.data.areaEn },
     size: p.data.size,
     img: p.data.image ?? null,
+    href: (() => { const c = caseStudies.find((x) => x.portfolioId === p.id); return c ? `/portfolio/${c.slug}` : '/portfolio'; })(),
   }));
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -233,9 +235,9 @@ const homeFaqs = [
         <div class="head-split">
           <div class="section-head">
             <span class="eyebrow"><span class="lang-th">อุปกรณ์ของเรา</span><span class="lang-en">Instrumentation</span></span>
-            <h2 class="section-title"><span class="lang-th">อุปกรณ์ระดับวิศวกรรม<br>ในทุกการตรวจ</span><span class="lang-en">Engineering-grade tools on every job</span></h2>
+            <h2 class="section-title"><span class="lang-th">เครื่องมือที่ใช้ตรวจ<br>สิ่งที่ตามองไม่เห็น</span><span class="lang-en">Tools that see what the eye can't</span></h2>
           </div>
-          <p class="eq-lead"><span class="lang-th">เราค้นหาปัญหาที่ตาเปล่ามองไม่เห็น ด้วยเครื่องมือเฉพาะทางที่ทีมพกครบทุกครั้ง</span><span class="lang-en block">We find what the eye can't — with specialized instruments every team carries.</span></p>
+          <p class="eq-lead"><span class="lang-th">ใช้ยืนยันสิ่งที่ตาเห็นและหาสิ่งที่ตาเปล่ามองไม่เห็น โดยไม่ต้องรื้อหรือเจาะบ้าน</span><span class="lang-en block">Used to confirm what we see and find what the eye can't — without opening up the house.</span></p>
         </div>
         <div class="eq-grid">
           <div class="eq">
@@ -258,17 +260,9 @@ const homeFaqs = [
             <div class="eq-img"><div class="eq-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></div><img src="/assets/img/equipment/socket-tester.webp" alt="เครื่องทดสอบเต้ารับ" loading="lazy" onerror="this.remove()" /></div>
             <div class="eq-body"><span class="eq-no">05</span><h3><span class="lang-th">เครื่องทดสอบเต้ารับ</span><span class="lang-en">Socket Tester</span></h3><span class="eq-en">Wiring &amp; ground check</span></div>
           </div>
-          <div class="eq">
-            <div class="eq-img"><div class="eq-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><img src="/assets/img/equipment/endoscope.webp" alt="กล้องงูตรวจท่อ" loading="lazy" onerror="this.remove()" /></div>
-            <div class="eq-body"><span class="eq-no">06</span><h3><span class="lang-th">กล้องงูตรวจท่อ</span><span class="lang-en">Endoscope Camera</span></h3><span class="eq-en">Pipes &amp; cavities</span></div>
-          </div>
-          <div class="eq">
-            <div class="eq-img"><div class="eq-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 0 0-9 9h4l-2 3M12 3a9 9 0 0 1 9 9h-4l2 3"/><circle cx="12" cy="12" r="1.5"/><path d="M12 12l3-3"/></svg></div><img src="/assets/img/equipment/multi-meter.webp" alt="มัลติมิเตอร์" loading="lazy" onerror="this.remove()" /></div>
-            <div class="eq-body"><span class="eq-no">07</span><h3><span class="lang-th">มัลติมิเตอร์</span><span class="lang-en">Multimeter</span></h3><span class="eq-en">Voltage &amp; continuity</span></div>
-          </div>
           <div class="eq eq-more">
             <div class="eq-img"><div class="eq-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></div><img src="/assets/img/equipment/etc.webp" alt="อุปกรณ์อื่น ๆ" loading="lazy" onerror="this.remove()" /></div>
-            <div class="eq-body"><span class="eq-no">+</span><h3><span class="lang-th">และอีกมาก</span><span class="lang-en">And more</span></h3><span class="eq-en">Every team, fully equipped</span></div>
+            <div class="eq-body"><span class="eq-no">+</span><h3><a href="/how-we-inspect#equipment"><span class="lang-th">ดูวิธีตรวจของเรา</span><span class="lang-en">How we inspect</span></a></h3><span class="eq-en">Protocol · checklist · severity</span></div>
           </div>
         </div>
       </div>
@@ -286,7 +280,7 @@ const homeFaqs = [
         </div>
         <div class="port-grid">
           {projects.map((p) => (
-            <a href="/portfolio" class="port-item">
+            <a href={p.href} class="port-item">
               <div class="port-thumb">
                 {p.img
                   ? <img src={p.img} alt={p.title.th} loading="lazy" />
@@ -339,7 +333,7 @@ const homeFaqs = [
             <p><span class="lang-th">กลับไปตรวจซ้ำรายการที่แก้ ก่อนคุณเซ็นรับมอบ (แพ็กเกจตรวจ 2 รอบ)</span><span class="lang-en block">Re-inspect the repairs before you sign for the home (2-round package).</span></p>
           </div>
         </div>
-        <p class="steps-sample"><a href="/sample-report"><span class="lang-th">ดูตัวอย่างรายงานที่คุณจะได้รับ</span><span class="lang-en">See a sample of the report you'll receive</span> →</a></p>
+        <p class="steps-sample"><a href="/how-we-inspect"><span class="lang-th">ดูวิธีตรวจและเช็กลิสต์ทั้งหมด</span><span class="lang-en">See our full method and checklist</span> →</a> &nbsp;·&nbsp; <a href="/sample-report"><span class="lang-th">ดูตัวอย่างรายงาน</span><span class="lang-en">See a sample report</span> →</a></p>
       </div>
     </section>
 
