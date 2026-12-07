@@ -6,6 +6,7 @@ import settings from '../data/settings.json';
 
 // Drop the real (redacted) PDF at public/assets/reports/sample-report.pdf
 const PDF = '/assets/reports/sample-report.pdf';
+const PDF_EN = '/assets/reports/sample-report-en.pdf';
 
 const inside = [
   {
@@ -26,7 +27,7 @@ const inside = [
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>`,
     title: { th: "ระดับความรุนแรง", en: "Severity rating" },
-    desc: { th: "จัดลำดับว่าจุดไหนต้องแก้ก่อน จุดไหนรอได้ ช่วยให้คุณวางแผนการซ่อมได้ถูก", en: "Each finding is prioritised so you know what to fix first and what can wait." },
+    desc: { th: "ข้อบกพร่องแบ่ง 3 ระดับ Critical / Major / Minor บอกชัดว่าจุดไหนต้องแก้ก่อน จุดไหนรอได้", en: "Defects are rated Critical, Major or Minor, so you know what to fix first and what can wait." },
   },
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
@@ -36,8 +37,16 @@ const inside = [
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>`,
     title: { th: "รายงาน 2 ภาษา", en: "Bilingual report" },
-    desc: { th: "ไทย-อังกฤษในเล่มเดียว ส่งเป็น PDF ภายใน 24 ชั่วโมงหลังการตรวจ", en: "Thai–English in one file, delivered as a PDF within 24 hours of inspection." },
+    desc: { th: "มีทั้งฉบับภาษาไทยและฉบับภาษาอังกฤษ ส่งเป็น PDF ภายใน 24 ชั่วโมงหลังการตรวจ", en: "A Thai edition and an English edition, delivered as PDFs within 24 hours of inspection." },
   },
+];
+
+// Same wording as the "How to Read This Report" page of the actual reports.
+// Every finding in a report is an "Observation", rated on these 3 levels.
+const severity = [
+  { id: 'critical', en: 'Critical', th: 'วิกฤต', desc: { th: 'กระทบความปลอดภัย โครงสร้าง หรือระบบหลักของบ้าน ควรแก้ทันทีก่อนรับมอบหรือเข้าอยู่', en: 'Affects safety, structure or a main system of the home. Fix immediately, before handover or move-in.' }, eg: { th: 'ไม่มีสายดิน, เบรกเกอร์กันดูดไม่ทำงาน', en: 'No earthing, RCD not tripping' } },
+  { id: 'major', en: 'Major', th: 'สำคัญ', desc: { th: 'กระทบการใช้งานจริง หรืออาจลุกลามเป็นความเสียหายใหญ่ขึ้นหากปล่อยไว้ ควรแก้ก่อนรับมอบ', en: 'Affects everyday use, or may grow into bigger damage if left. Fix before handover.' }, eg: { th: 'น้ำรั่วข้อต่อสต๊อปวาล์ว, พื้นไม้เหยียบยวบ', en: 'Leaking stop-valve joint, springy wooden floor' } },
+  { id: 'minor', en: 'Minor', th: 'เล็กน้อย', desc: { th: 'งานเก็บความเรียบร้อยของผิวงานและความสวยงาม ไม่กระทบการใช้งาน ทยอยแก้ได้', en: 'Surface finish and cosmetic touch-ups that don\'t affect use. Can be fixed over time.' }, eg: { th: 'ยาแนวไม่เต็ม, ผนังไม่เรียบ', en: 'Incomplete grout, uneven wall' } },
 ];
 ---
 <BaseLayout
@@ -76,8 +85,32 @@ const inside = [
       </div>
     </section>
 
+    <!-- ============ SEVERITY LEVELS ============ -->
+    <section class="section soft" id="severity">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="lang-th">ระดับความรุนแรง</span><span class="lang-en">Severity levels</span></span>
+          <h2 class="section-title"><span class="lang-th">รู้ทันทีว่าอะไรต้องแก้ก่อน</span><span class="lang-en">Know at a glance what to fix first</span></h2>
+          <p class="section-sub"><span class="lang-th">ทุกจุดที่ตรวจพบ (Observation) จัดเป็น 3 ระดับ ตามเกณฑ์เดียวกับที่ใช้ในรายงานจริง</span><span class="lang-en block">Every finding (Observation) is rated on 3 levels — the same criteria used in our actual reports.</span></p>
+        </div>
+        <div class="sev-grid">
+          {severity.map((v) => (
+            <div class={`sev sev-${v.id}`}>
+              <span class="sev-tag">{v.en}<span class="lang-th"> · {v.th}</span></span>
+              <p><span class="lang-th">{v.desc.th}</span><span class="lang-en block">{v.desc.en}</span></p>
+              <span class="sev-eg"><span class="lang-th">เช่น {v.eg.th}</span><span class="lang-en">e.g. {v.eg.en}</span></span>
+            </div>
+          ))}
+        </div>
+        <div class="sev sev-obs">
+          <span class="sev-tag">Observation</span>
+          <p><span class="lang-th">ทุกจุดที่ตรวจพบในรายงานคือ 1 Observation มีเลขอ้างอิง ตำแหน่ง หมวดงาน ระดับความรุนแรง และรูปถ่าย เมื่อตรวจซ้ำจะมีรูปก่อน–หลังแก้ และสถานะ ยังไม่แก้ไข / แก้ไขบางส่วน / ตรวจผ่านแล้ว</span><span class="lang-en block">Each finding in the report is an Observation, with a reference number, location, category, severity and photos. On re-inspection it gets before/after photos and a status: not fixed, partly fixed or passed.</span></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ THE SAMPLE PDF ============ -->
-    <section class="section soft">
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="lang-th">ตัวอย่างจริง</span><span class="lang-en">The sample</span></span>
@@ -95,6 +128,9 @@ const inside = [
             <a class="btn btn-ghost btn-lg" href={PDF} target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
               <span class="lang-th">เปิดในแท็บใหม่</span><span class="lang-en">Open in new tab</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href={PDF_EN} target="_blank" rel="noopener">
+              <span class="lang-th">ฉบับภาษาอังกฤษ</span><span class="lang-en">English edition</span>
             </a>
           </div>
           <div class="report-frame">
@@ -154,6 +190,23 @@ const inside = [
   .report-soon b { display: block; color: var(--heading); font-size: 1.15rem; margin-bottom: 8px; }
   .report-soon p { color: var(--grey); font-size: .95rem; margin: 0 0 20px; }
   .report-soon .btns { display: flex; justify-content: center; }
+
+  .sev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; }
+  .sev {
+    background: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--sev, var(--grey));
+    border-radius: var(--radius-sm); padding: 22px 22px 20px;
+  }
+  .sev-critical { --sev: #E5484D; }
+  .sev-major { --sev: var(--thermal-a); }
+  .sev-minor { --sev: #E8D44D; }
+  .sev-obs { --sev: var(--green-bright); max-width: 980px; margin: 16px auto 0; }
+  .sev-tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sev); margin-bottom: 10px; }
+  .sev p { color: var(--heading); font-size: .98rem; margin: 0 0 10px; line-height: 1.6; }
+  .sev-eg { display: block; color: var(--faint); font-size: .86rem; }
+
+  @media (max-width: 760px) {
+    .sev-grid { grid-template-columns: 1fr; }
+  }
 
   @media (max-width: 640px) {
     .report-actions .btn { flex: 1; justify-content: center; }

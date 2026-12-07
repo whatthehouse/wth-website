@@ -254,6 +254,10 @@ h2.section-title{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:.2em}
 }
 .pillar h3{font-size:1.4rem;margin-bottom:.4em;letter-spacing:-.02em}
 .pillar p{color:var(--grey);font-size:.95rem;margin:0;line-height:1.75}
+/* 5 pillars: 3 on the first row, 2 wider on the second */
+.pillars-5{grid-template-columns:repeat(6,1fr)}
+.pillars-5 .pillar{grid-column:span 2}
+.pillars-5 .pillar:nth-child(n+4){grid-column:span 3}
 
 /* split section head */
 .head-split{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:42px}
@@ -562,6 +566,7 @@ h2.section-title{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:.2em}
   .hero-grid{grid-template-columns:1fr;gap:36px;padding:64px 0 60px}
   .hero-visual{min-height:420px}
   .pillars{grid-template-columns:1fr}
+  .pillars-5 .pillar,.pillars-5 .pillar:nth-child(n+4){grid-column:auto}
   .about-grid{grid-template-columns:1fr;gap:30px}
   .grid-3,.grid-4,.port-grid,.blog-grid,.price-grid{grid-template-columns:repeat(2,1fr)}
   .stats{grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
