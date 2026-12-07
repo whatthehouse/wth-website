@@ -17,17 +17,15 @@ export const QUOTE_VALID_DAYS = 30;
 
 // ── Packages ───────────────────────────────────────────────────────────────
 // The rate-card tables are the 2-round price (the main package).
-// A single-round package is 25% cheaper (75% of the 2-round price) for budget /
-// second-hand / one-opinion customers. Buying the 2nd round LATER costs 30% of the
-// 2-round price OF THAT JOB — i.e. including its surcharges, so a harder property
-// pays (and its inspector earns) proportionally more for the return visit. That
-// keeps single round + a later 2nd round at 75%+30% = 105% of the 2-round package
-// in every case, so committing up front is always the cheaper choice. Deliberate.
-// All derived prices are rounded UP to a whole 500.
-export const ROUND1_RATIO = 0.75;
-export const ROUND2_LATER_RATIO = 0.30;
+// A single-round package is a FIXED amount cheaper than the 2-round price
+// (condo −1,000, house −1,500) for budget / second-hand / one-opinion customers.
+// Buying the 2nd round LATER costs a fixed condo 1,500 / house 2,000. Because that fee
+// is always larger than the single-round saving, single round + a later 2nd round always
+// costs more than the 2-round package, so committing up front is the cheaper choice.
+export const ROUND1_DISCOUNT: Record<string, number> = { condo: 1000, house: 1500 };
+export const ROUND2_LATER: Record<string, number> = { condo: 1500, house: 2000 };
 export const roundUp500 = (n: number) => Math.ceil(n / 500) * 500;
-export const onePrice = (p: number | null) => (p === null ? null : roundUp500(p * ROUND1_RATIO));
+export const onePrice = (p: number | null, typeId: string) => (p === null ? null : p - ROUND1_DISCOUNT[typeId]);
 
 // ── Property types & price tiers (from the company rate card) ───────────────
 export const types = [
@@ -40,8 +38,8 @@ export const types = [
       { max: 50,  price: 3500,  th: '31–50 ตร.ม.',      en: '31–50 sq.m.' },
       { max: 70,  price: 4500,  th: '51–70 ตร.ม.',      en: '51–70 sq.m.' },
       { max: 100, price: 5500,  th: '71–100 ตร.ม.',     en: '71–100 sq.m.' },
-      { max: 150, price: 8000,  th: '101–150 ตร.ม.',    en: '101–150 sq.m.' },
-      { max: 200, price: 10000, th: '151–200 ตร.ม.',    en: '151–200 sq.m.' },
+      { max: 150, price: 6500,  th: '101–150 ตร.ม.',    en: '101–150 sq.m.' },
+      { max: 200, price: 7500,  th: '151–200 ตร.ม.',    en: '151–200 sq.m.' },
       { max: null, price: null, th: 'มากกว่า 200 ตร.ม.', en: 'Over 200 sq.m.' },
     ],
   },
@@ -60,24 +58,18 @@ export const types = [
       { max: 500, price: 9000,  th: '401–500 ตร.ม.',     en: '401–500 sq.m.' },
       { max: null, price: null, th: 'มากกว่า 500 ตร.ม.',  en: 'Over 500 sq.m.' },
     ],
-    note: { th: 'ใช้กับบ้านเดี่ยว บ้านแฝด และทาวน์โฮมทุกจำนวนชั้น คิดตามพื้นที่ใช้สอยรวม ราคานี้ไม่รวมสระว่ายน้ำ ลิฟต์ หรืองานระบบพิเศษ', en: 'Covers detached, semi-detached and townhomes of any number of storeys, priced by total usable area. Excludes pools, lifts and special systems.' },
+    note: { th: 'ใช้กับบ้านเดี่ยว บ้านแฝด และทาวน์โฮมทุกจำนวนชั้น คิดตามพื้นที่ใช้สอยรวม ตรวจสระว่ายน้ำและระบบโซลาร์เซลล์คิดเพิ่มตามรายการด้านล่าง', en: 'Covers detached, semi-detached and townhomes of any number of storeys, priced by total usable area. Pool and solar inspections are charged as listed below.' },
   },
 ];
 
-// ── Optional surcharges. `pct` = % of the package base, `quote` = forces a custom quote ──
-// Every condition is a PERCENTAGE of the base price, so extra work always scales with
-// the size of the property — a bigger, harder job pays (and pays its inspector) more.
-// The only exception is the solar system: panel count, inverter type and roof access
-// vary far too much to price with a single number, so it always goes to a custom quote.
+// ── Optional extras. `add` = fixed THB added to the job (same for either package) ──
+// Kept to a few fixed-price items so customers can see the cost at a glance.
+// Second-hand is split per type (condo +500 / house +1,000) but shows as one label.
 export const options = [
-  { id: 'duplex',   for: ['condo'],    pct: 0.25, th: 'ห้อง Duplex / ห้องสองชั้น',        en: 'Duplex / two-level unit' },
-  { id: 'bed3',     for: ['condo'],    pct: 0.15, th: 'ตั้งแต่ 3 ห้องนอนขึ้นไป',           en: '3 or more bedrooms' },
-  { id: 'penthouse',for: ['condo'],    quote: true, th: 'Penthouse / พื้นที่ภายนอกขนาดใหญ่', en: 'Penthouse / large outdoor area' },
-  { id: 'lift',     for: ['house'], pct: 0.15, th: 'มีลิฟต์',                            en: 'Has a lift' },
-  { id: 'pool',     for: ['house'], pct: 0.25, th: 'ตรวจสระว่ายน้ำ',            en: 'Swimming pool inspection' },
-  { id: 'solar',    for: ['house'], quote: true, th: 'ตรวจระบบโซลาร์เซลล์',     en: 'Solar panel system inspection' },
-  { id: 'builtin',  for: ['condo','house'], pct: 0.20, th: 'งานบิวต์อินจำนวนมาก', en: 'Extensive built-in furniture' },
-  { id: 'used',     for: ['condo','house'], pct: 0.15, th: 'ทรัพย์มือสอง', en: 'Second-hand property' },
+  { id: 'pool',  for: ['house'], add: 1500, th: 'ตรวจสระว่ายน้ำ',      en: 'Swimming pool inspection' },
+  { id: 'solar', for: ['house'], add: 3000, th: 'ตรวจระบบโซลาร์เซลล์', en: 'Solar panel system inspection' },
+  { id: 'used-condo', for: ['condo'], add: 500,  th: 'ทรัพย์มือสอง', en: 'Second-hand property' },
+  { id: 'used-house', for: ['house'], add: 1000, th: 'ทรัพย์มือสอง', en: 'Second-hand property' },
 ];
 
 // ── Included scope / extras / custom-quote conditions / terms ───────────────
@@ -105,13 +97,12 @@ export const included = {
 };
 
 export const extras = [
-  { th: 'ซื้อตรวจรอบที่ 2 ภายหลัง', subTh: '(หลังเลือกแพ็กเกจรอบเดียว)', en: 'Adding round 2 later', subEn: '(after a single-round package)', price: { th: 'คิดค่าบริการเพิ่ม', en: 'Additional charge applies' } },
+  { th: 'ซื้อตรวจรอบที่ 2 ภายหลัง', subTh: '(หลังเลือกแพ็กเกจรอบเดียว)', en: 'Adding round 2 later', subEn: '(after a single-round package)', price: { th: 'คอนโด 1,500 / บ้าน 2,000 บาท', en: 'Condo 1,500 / house 2,000 THB' } },
   { th: 'ตรวจรอบที่ 3 เป็นต้นไป — คอนโด',        en: '3rd round onwards — condo',          price: { th: '1,000 บาท/ครั้ง', en: '1,000 THB/visit' } },
   { th: 'ตรวจรอบที่ 3 เป็นต้นไป — บ้าน',        en: '3rd round onwards — house', price: { th: '2,000 บาท/ครั้ง', en: '2,000 THB/visit' } },
-  { th: 'บ้านหรือคอนโดมือสอง',                    en: 'Second-hand property',                price: { th: 'เพิ่ม 15%', en: '+15%' } },
-  { th: 'ตรวจสระว่ายน้ำ',                         en: 'Swimming pool inspection',            price: { th: 'เพิ่ม 25%', en: '+25%' } },
-  { th: 'ตรวจระบบโซลาร์เซลล์',                    en: 'Solar panel system inspection',       price: { th: 'ประเมินราคา', en: 'Custom quote' } },
-  { th: 'งานบิวต์อินจำนวนมาก',                    en: 'Extensive built-ins',                 price: { th: 'เพิ่ม 20%', en: '+20%' } },
+  { th: 'บ้านหรือคอนโดมือสอง',                    en: 'Second-hand property',                price: { th: 'คอนโด 500 / บ้าน 1,000 บาท', en: 'Condo 500 / house 1,000 THB' } },
+  { th: 'ตรวจสระว่ายน้ำ',                         en: 'Swimming pool inspection',            price: { th: '1,500 บาท', en: '1,500 THB' } },
+  { th: 'ตรวจระบบโซลาร์เซลล์',                    en: 'Solar panel system inspection',       price: { th: '3,000 บาท', en: '3,000 THB' } },
   { th: 'เดินทางนอกเชียงใหม่',                    en: 'Travel outside Chiang Mai',     price: { th: 'คิดตามระยะทาง', en: 'By distance' } },
 ];
 
@@ -119,7 +110,7 @@ export const customQuote = {
   th: [
     'พื้นที่เกินช่วงราคาที่กำหนดในตาราง',
     'บ้านหรู คฤหาสน์ Penthouse หรืออาคารที่มีงานระบบซับซ้อน',
-    'บ้านที่มีระบบโซลาร์เซลล์ หรือระบบบ้านอัจฉริยะจำนวนมาก',
+    'บ้านที่มีลิฟต์ หรือระบบบ้านอัจฉริยะจำนวนมาก',
     'บ้านตัวอย่างหรือทรัพย์ที่มีเฟอร์นิเจอร์บิวต์อินเต็มพื้นที่',
     'บ้านมือสองที่มีอายุ สภาพ หรือประวัติการต่อเติมซับซ้อน',
     'หน้างานต่างจังหวัดหรือพื้นที่ที่มีข้อจำกัดในการเดินทาง',
@@ -127,7 +118,7 @@ export const customQuote = {
   en: [
     'Areas beyond the tiers listed in the tables',
     'Luxury homes, mansions, penthouses or complex building systems',
-    'Homes with solar or extensive smart-home systems',
+    'Homes with a lift or extensive smart-home systems',
     'Show homes or properties fully fitted with built-in furniture',
     'Older second-hand homes or complex renovation history',
     'Sites in other provinces or with access limitations',

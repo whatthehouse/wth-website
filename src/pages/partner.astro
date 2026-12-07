@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import settings from '../data/settings.json';
-import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, types, options, included, terms } from '../data/pricing-data';
+import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT, types, options, included, terms } from '../data/pricing-data';
 
 // Partner discount — a flat 10% off the whole quote total, every province.
 ---
@@ -387,7 +387,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, types, options, included, ter
   #quoteDoc[data-lang="th"] .qd-en { display: none !important; }
 </style>
 
-<script define:vars={{ types, options, VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO }}>
+<script define:vars={{ types, options, VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT }}>
   (function () {
     const areaInput   = document.getElementById('calcArea');
     const resultPrice = document.getElementById('resultPrice');
@@ -408,7 +408,8 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, types, options, included, ter
     const roundUp500 = (n) => Math.ceil(n / 500) * 500;
 
     function syncOptions() {
-      optStep.hidden = !propType;
+      // hide the whole step when the chosen type has no add-ons (e.g. condo)
+      optStep.hidden = !propType || !options.some((o) => o.for.includes(propType));
       optLabels.forEach((el) => {
         const applies = !!propType && (el.dataset.for || '').split(',').includes(propType);
         el.hidden = !applies;
@@ -431,7 +432,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_RATIO, types, options, included, ter
       }
 
       const twoRound = tier.price;
-      const base = pkg === 'one' ? roundUp500(twoRound * ROUND1_RATIO) : twoRound;
+      const base = pkg === 'one' ? twoRound - ROUND1_DISCOUNT[type.id] : twoRound;
       const pkgTh = pkg === 'one' ? 'ตรวจรอบเดียว' : 'ตรวจ 2 รอบ';
       const pkgEn = pkg === 'one' ? 'single round' : '2 rounds';
       const lines = [{
