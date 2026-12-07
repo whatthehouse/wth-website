@@ -3,7 +3,7 @@
 เอกสารหลักของงานยกระดับแบรนด์และเว็บไซต์ whatthehouse.net อัปเดตทุกครั้งที่ทำงานแต่ละเฟสเสร็จ
 
 - เริ่ม: 2026-12-07
-- สถานะ: **Phase 0 (Audit) เสร็จ · ได้คำตอบ Q1–Q6 แล้ว (หัวข้อ 12a) · Phase 1 ทำเสร็จใน dev แล้ว ยังไม่ commit / deploy (หัวข้อ 12b, 13, 14)**
+- สถานะ: **Phase 1 ขึ้นเว็บจริงแล้ว (2026-12-07) · Phase 2 ทำเสร็จใน dev ยังไม่ commit / deploy (หัวข้อ 12c, 13, 14)**
 - สัญลักษณ์: ✅ ยืนยันแล้ว · ⚠️ ต้องให้เจ้าของยืนยัน · 💡 ข้อเสนอ (ยังไม่ใช่ความสามารถปัจจุบัน)
 
 ---
@@ -175,9 +175,9 @@ consent: true     # ลูกค้าอนุญาตให้เผยแพ
 
 | Component | สถานะ |
 |---|---|
-| WTH Inspection Protocol | ✅ Phase 1 (หน้าแรก #protocol) |
-| Report showcase (defect card: รูป · ตำแหน่ง · ระดับ · คำแนะนำ · ผลรอบ 2) | ⏳ Phase 2 — ใช้ข้อมูลจากรายงานจริงที่ปิดบังแล้ว |
-| Case study collection + template | ⏳ Phase 2 |
+| WTH Inspection Protocol | ✅ Phase 1 (หน้าแรก #protocol) + หน้า `/how-we-inspect` |
+| Report showcase | ✅ Phase 2 — `ReportShowcase.astro` ใช้ภาพ 4 หน้าจากรายงานจริงที่ปิดข้อมูลแล้ว (ไทย/อังกฤษสลับตามภาษา) |
+| Case study collection + template | ✅ Phase 2 — ข้อมูลใน `src/data/case-studies.ts` (แยกจาก CMS) หน้า `/portfolio/<slug>` เรื่องแรก: บ้านเดี่ยว 2 ชั้น 84 จุด |
 
 ---
 
@@ -222,6 +222,18 @@ H1 ภาษาไทยยังมีคำว่า "ตรวจรับบ
 
 **หน้าตัวอย่างรายงาน:** เพิ่มคำอธิบาย Defect 3 ระดับ + Observation
 
+## 12c. Phase 2 — คำตอบจากเจ้าของและสิ่งที่ทำ (2026-12-07)
+
+| ข้อ | คำตอบ |
+|---|---|
+| Q7 บริการ | ✅ ทำหน้าแยก 4 บริการ: ตรวจรับบ้าน/คอนโด, ตรวจบ้านมือสอง, ตรวจหาน้ำรั่ว/ความชื้น, ตรวจระบบไฟฟ้า · ❌ หน้า foreign buyers ยังไม่ทำ (พิจารณาพร้อม /en/ ใน Phase 3) |
+| Q8 เครื่องมือ | ✅ กล้องความร้อน เครื่องวัดความชื้น เครื่องทดสอบเต้ารับ เลเซอร์วัดระดับ + โดรน · กล้องงูและมัลติมิเตอร์ไม่ได้ยืนยัน → **เอาออกจากหน้าแรก** |
+| Case study | ✅ ทำเรื่องแรกจากรายงานตัวอย่างที่ปิดข้อมูลแล้ว |
+
+**หน้าใหม่:** `/how-we-inspect`, `/services/handover`, `/services/existing-home`, `/services/leak-moisture`, `/services/electrical`, `/portfolio/new-house-2storey-84-findings`
+
+**หลักการเนื้อหา:** เช็กลิสต์ 8 ระบบ ระดับความรุนแรง สถานะ และขอบเขตการตรวจ คัดจากรายงานจริง (`src/data/inspection.ts`) · ราคาดึงจาก `pricing-data.ts` · บริการน้ำรั่วและไฟฟ้าไม่มีราคาประกาศ จึงใช้ "ขอใบเสนอราคา" · ระบุชัดว่าตรวจแบบไม่รื้อ และไม่ได้รับซ่อมงานไฟฟ้า
+
 ## 12. ข้อมูลที่ต้องให้เจ้าของยืนยัน / ส่งให้
 
 **ต้องตอบก่อนเริ่ม Phase 1**
@@ -259,7 +271,9 @@ H1 ภาษาไทยยังมีคำว่า "ตรวจรับบ
 | วันที่ | สิ่งที่ทดสอบ | ผล |
 |---|---|---|
 | 2026-12-07 | Audit โค้ดและเนื้อหา | ดูหัวข้อ 1 |
+| 2026-12-07 | PDF ตัวอย่างตัดเหลือหน้า 7–28 | ✅ 22 หน้า (TH 2.05 MB / EN 2.10 MB) แถบปิดข้อมูลครบทุกหน้า · /sample-report แสดง PDF ได้ · build 40 หน้าไม่มี error |
 | 2026-12-07 | /sample-report กับ PDF จริง | ✅ ตัวแสดง PDF ทำงาน ปุ่มดาวน์โหลด / แท็บใหม่ / ฉบับภาษาอังกฤษ · ค้นข้อความใน PDF ไม่พบข้อมูลลูกค้า |
+| 2026-12-07 | Phase 2: build + dev preview | ✅ 40 หน้า · 9 หน้า (ใหม่ 6 + หน้าแรก/บริการ/ผลงาน) status 200 ไม่มีรูปเสีย · สลับ TH/EN ถูกต้อง (ภาพรายงานแสดงทีละภาษา) |
 | 2026-12-07 | Phase 1: `npm run build` | ✅ 34 หน้า ไม่มี error |
 | 2026-12-07 | Phase 1: dev preview หน้าแรก + /sample-report | ✅ Hero/eyebrow/CTA LINE, แถบตัวเลข 24 ชม., Why 5 ข้อ (3+2 บน desktop / 1 คอลัมน์บนมือถือ), Protocol 5 ขั้น, ไม่มี section รีวิว, การ์ด Critical/Major/Minor + Observation · console error เดียวคือ 404 ของ sample-report.pdf (ยังไม่มีไฟล์ — ตามที่คาดไว้) |
 
@@ -267,12 +281,15 @@ H1 ภาษาไทยยังมีคำว่า "ตรวจรับบ
 
 | วันที่ | ไฟล์ | เหตุผล |
 |---|---|---|
+| 2026-12-07 | `sample-report.pdf`, `sample-report-en.pdf`, `sample-report.astro`, `ReportShowcase.astro`, `portfolio/[slug].astro` | เจ้าของให้ใช้เฉพาะหน้า 7–28 (รายละเอียด Observation แยกห้อง) · เปลี่ยนคำว่า "ฉบับเต็ม" เป็น "ตัวอย่างรายงาน" · บอกในหน้า sample-report ว่าเป็นส่วนหนึ่งของรายงาน 38 หน้า |
 | 2026-12-07 | `public/llms.txt` | อัปเดตราคาให้ตรงกับราคาใหม่ (คอนโด 2,500 / บ้านตารางเดียว / บริการเสริมแบบราคาตายตัว) |
 | 2026-12-07 | `WTH_WEBSITE_IMPROVEMENT_PLAN.md` | สร้างเอกสารนี้ |
 | 2026-12-07 | `src/pages/index.astro` | Phase 1: Hero ใหม่ + eyebrow + CTA ขอใบเสนอราคา/LINE, เปลี่ยน 100% → 24 ชม., Why WTH 5 ข้อ, Protocol แทนขั้นตอน 5 ข้อเดิม, ลบรีวิวที่ไม่ใช่ของจริง, ย่อขั้นตอนการจองไว้ใน CTA ท้ายหน้า |
 | 2026-12-07 | `src/styles/global.css` | เพิ่ม `.pillars-5` (3+2 บน desktop) |
 | 2026-12-07 | `public/assets/reports/sample-report.pdf`, `sample-report-en.pdf` | ตัวอย่างรายงานจริง (บ้านเดี่ยว 2 ชั้น 38 หน้า, ✅ เจ้าของอนุมัติให้ใช้ 2026-12-07) ปิดชื่อลูกค้า ชื่อโครงการ เลขที่บ้าน เลขที่งาน ป้ายแบบบ้านในรูป และเงาคนในรูป · redact ด้วย MuPDF แล้ว render เป็นภาพ ไม่มี text layer เหลือ · ไฟล์ละ ~3.6 MB |
 | 2026-12-07 | ข้อความหน้าแรก/sample-report/llms.txt | ปรับให้ตรงกับรายงานจริง: รายงานเป็นฉบับไทยและฉบับอังกฤษแยกไฟล์ (ไม่ใช่เล่มเดียว), Observation = ทุกจุดที่พบ, นิยาม 3 ระดับตามรายงาน, เสา "รายงาน" อธิบายเฉพาะสิ่งที่มีในรายงานจริง |
+| 2026-12-07 | Phase 2 ใหม่: `src/data/inspection.ts`, `src/data/service-pages.ts`, `src/data/case-studies.ts`, `src/components/ReportShowcase.astro`, `src/pages/how-we-inspect.astro`, `src/pages/services/[slug].astro`, `src/pages/portfolio/[slug].astro`, `src/content/portfolio/10-case-new-house-2storey.md`, `public/assets/img/report/*`, `public/assets/img/cases/*` | หน้าบริการ วิธีตรวจ report showcase case study |
+| 2026-12-07 | Phase 2 แก้: `index.astro` (ลิงก์ case study, เครื่องมือเหลือที่ยืนยัน, ลิงก์ how-we-inspect), `services.astro` (ลิงก์หน้าบริการ), `portfolio.astro` (ลิงก์ case study), `Footer.astro` | เชื่อมหน้าใหม่ |
 | 2026-12-07 | `src/pages/sample-report.astro` | เพิ่ม section ระดับความรุนแรง (Critical / Major / Minor + Observation แยก) |
 
 ## 15. Remaining recommendations (นอกเว็บ)

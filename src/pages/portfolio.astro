@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { caseStudies } from '../data/case-studies';
 
 const projects = (await getCollection('portfolio'))
   .sort((a, b) => a.data.order - b.data.order)
@@ -15,6 +16,7 @@ const projects = (await getCollection('portfolio'))
     size: p.data.size,
     service: { th: p.data.serviceTh, en: p.data.serviceEn },
     img: p.data.image ?? null,
+    caseSlug: caseStudies.find((c) => c.portfolioId === p.id)?.slug ?? null,
   }));
 
 const filters = [
@@ -117,6 +119,9 @@ const filters = [
                   <span class="lang-th">{p.service.th}</span>
                   <span class="lang-en">{p.service.en}</span>
                 </span>
+                {p.caseSlug && (
+                  <a class="port-case" href={`/portfolio/${p.caseSlug}`}><span class="lang-th">อ่านกรณีศึกษา</span><span class="lang-en">Read the case study</span> →</a>
+                )}
               </div>
             </div>
           ))}
@@ -233,6 +238,7 @@ const filters = [
   color: var(--faint);
 }
 .port-chip svg { flex: none; }
+.port-case { display: block; margin-top: 12px; color: var(--green-bright); font-weight: 600; font-size: .9rem; }
 .port-service {
   display: inline-block;
   font-family: var(--mono);

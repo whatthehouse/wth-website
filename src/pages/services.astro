@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+// services that have a dedicated page (/services/<slug>)
+const pageFor: Record<string, string> = { s1: '/services/handover', s5: '/services/leak-moisture' };
 const services = [
   {
     id: "s1",
@@ -143,6 +145,20 @@ const services = [
       </div>
     </section>
 
+    <!-- ============ DEDICATED SERVICE PAGES ============ -->
+    <section class="section tight">
+      <div class="container">
+        <div class="svc-pages">
+          <span class="svc-pages-k"><span class="lang-th">หน้ารายละเอียดบริการตรวจ</span><span class="lang-en">Inspection service pages</span></span>
+          <a href="/services/handover"><span class="lang-th">ตรวจรับบ้านและคอนโด</span><span class="lang-en">Handover inspection</span></a>
+          <a href="/services/existing-home"><span class="lang-th">ตรวจบ้านมือสอง</span><span class="lang-en">Second-hand homes</span></a>
+          <a href="/services/leak-moisture"><span class="lang-th">ตรวจหาน้ำรั่วและความชื้น</span><span class="lang-en">Leaks &amp; moisture</span></a>
+          <a href="/services/electrical"><span class="lang-th">ตรวจระบบไฟฟ้า</span><span class="lang-en">Electrical</span></a>
+          <a href="/how-we-inspect"><span class="lang-th">วิธีตรวจของเรา</span><span class="lang-en">How we inspect</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SERVICE DETAILS ============ -->
     <section class="section">
       <div class="container">
@@ -169,6 +185,9 @@ const services = [
                 <span class="lang-th">{s.desc.th}</span>
                 <span class="lang-en block">{s.desc.en}</span>
               </p>
+              {pageFor[s.id] && (
+                <p class="svc-desc"><a class="svc-page-link" href={pageFor[s.id]}><span class="lang-th">ดูรายละเอียดบริการนี้</span><span class="lang-en">Full service details</span> →</a></p>
+              )}
 
               <div class="svc-check-grid">
                 <div>
@@ -238,6 +257,11 @@ const services = [
 </BaseLayout>
 
 <style>
+.svc-pages { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.svc-pages-k { width: 100%; text-align: center; font-family: var(--mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--green-bright); margin-bottom: 4px; }
+.svc-pages a { border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 16px; color: var(--heading); font-size: .9rem; text-decoration: none; }
+.svc-pages a:hover { border-color: var(--green-bright); color: var(--green-bright); }
+.svc-page-link { color: var(--green-bright); font-weight: 600; }
 /* overview cards (photo) */
 .svc-overview-card { text-decoration: none; min-height: 250px; }
 .svc-overview-card h3 { font-size: 1.05rem; margin: 0 0 .35em; }

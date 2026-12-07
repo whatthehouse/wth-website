@@ -1,0 +1,47 @@
+---
+// Real pages from the redacted sample report (Thai + English editions).
+// Images: public/assets/img/report/report-<name>-<th|en>.webp
+export interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+
+const shots = [
+  { name: 'summary', title: { th: 'สรุปผลการตรวจ', en: 'Executive summary' }, desc: { th: 'จำนวนจุดที่พบทั้งหมด แยกตามระดับความรุนแรง', en: 'Total findings, broken down by severity.' } },
+  { name: 'priority', title: { th: 'รายการที่ควรเร่งดำเนินการ', en: 'Priority action list' }, desc: { th: 'รวมรายการ Critical และ Major ที่ยังไม่แก้ เรียงตามความรุนแรง ใช้วางแผนแก้ก่อนรายการอื่น', en: 'Every unresolved Critical and Major item, ordered by severity, to plan repairs first.' } },
+  { name: 'finding', title: { th: 'การ์ดแต่ละจุดที่พบ', en: 'One card per finding' }, desc: { th: 'เลขอ้างอิง หมวดงาน ระดับความรุนแรง และรูปถ่าย แยกตามห้อง', en: 'Reference number, category, severity and photos, grouped by room.' } },
+  { name: 'systems', title: { th: 'สรุปงานวิศวกรรมและระบบอาคาร', en: 'Engineering & systems overview' }, desc: { th: 'ทุกระบบรายงานผล ผ่าน / ไม่ผ่าน / ไม่มี พร้อมหมายเหตุ แม้ส่วนที่ไม่พบปัญหา', en: 'Every system reported as pass / fail / N/A with remarks — including areas with no defects.' } },
+];
+const list = compact ? shots.slice(0, 2).concat(shots[3]) : shots;
+---
+<div class:list={['rs-grid', { 'rs-compact': compact }]}>
+  {list.map((s) => (
+    <figure class="rs-item">
+      <div class="rs-img">
+        <img class="lang-th" src={`/assets/img/report/report-${s.name}-th.webp`} alt={`ตัวอย่างหน้า${s.title.th}จากรายงานจริง`} loading="lazy" />
+        <img class="lang-en" src={`/assets/img/report/report-${s.name}-en.webp`} alt={`${s.title.en} page from a real report`} loading="lazy" />
+      </div>
+      <figcaption>
+        <b><span class="lang-th">{s.title.th}</span><span class="lang-en">{s.title.en}</span></b>
+        <span><span class="lang-th">{s.desc.th}</span><span class="lang-en">{s.desc.en}</span></span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+<p class="rs-note">
+  <span class="lang-th">ภาพจากรายงานจริงที่ปิดบังข้อมูลลูกค้าแล้ว</span><span class="lang-en">Taken from a real report with client details redacted.</span>
+  <a href="/sample-report"><span class="lang-th">ดูตัวอย่างรายงาน (PDF)</span><span class="lang-en">See the sample report (PDF)</span> →</a>
+</p>
+
+<style>
+  .rs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+  .rs-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rs-item { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .rs-img { background: #fff; max-height: 420px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  /* no `display` here: it would override the .lang-th/.lang-en toggle */
+  .rs-img img { width: 100%; height: auto; vertical-align: top; }
+  figcaption { padding: 16px 18px 18px; }
+  figcaption b { display: block; color: var(--heading); font-size: 1rem; margin-bottom: 4px; }
+  figcaption > span { color: var(--grey); font-size: .9rem; line-height: 1.6; }
+  .rs-note { text-align: center; color: var(--faint); font-size: .86rem; margin: 18px 0 0; }
+  .rs-note a { color: var(--green-bright); font-weight: 600; margin-left: 8px; }
+  @media (max-width: 760px) { .rs-grid, .rs-compact { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { caseStudies, type CaseStudy } from '../../data/case-studies';
+import { severity } from '../../data/inspection';
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: CaseStudy };
+const sevColor: Record<string, string> = { Critical: '#E5484D', Major: 'var(--thermal-a)', Minor: '#E8D44D' };
+const pct = (n: number) => Math.round((n / c.totals.total) * 100);
+---
+<BaseLayout
+  title={`กรณีศึกษา: ${c.title.th} | WHAT THE HOUSE`}
+  description={`${c.summary.th.slice(0, 140)}… | Case study: ${c.title.en}`}
+  ogImage={c.photos[0]?.src}
+>
+  <Header />
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="/">หน้าแรก</a> / <a href="/portfolio"><span class="lang-th">ผลงาน</span><span class="lang-en">Portfolio</span></a> / <span class="lang-th">กรณีศึกษา</span><span class="lang-en">Case study</span></p>
+        <span class="eyebrow"><span class="lang-th">กรณีศึกษา · {c.date.th}</span><span class="lang-en">Case study · {c.date.en}</span></span>
+        <h1><span class="lang-th">{c.title.th}</span><span class="lang-en">{c.title.en}</span></h1>
+        <p><span class="lang-th">{c.summary.th}</span><span class="lang-en block">{c.summary.en}</span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cs-wrap">
+        <div class="cs-facts">
+          <div><span class="k"><span class="lang-th">ทรัพย์</span><span class="lang-en">Property</span></span><b><span class="lang-th">{c.property.th}</span><span class="lang-en">{c.property.en}</span></b></div>
+          <div><span class="k"><span class="lang-th">โจทย์</span><span class="lang-en">Brief</span></span><b><span class="lang-th">{c.concern.th}</span><span class="lang-en">{c.concern.en}</span></b></div>
+        </div>
+
+        <h2 class="cs-h"><span class="lang-th">ผลการตรวจ</span><span class="lang-en">Findings</span></h2>
+        <div class="cs-totals">
+          <div class="t-all"><b>{c.totals.total}</b><span><span class="lang-th">จุดที่พบทั้งหมด</span><span class="lang-en">findings in total</span></span></div>
+          {severity.map((v) => (
+            <div style={`--sev:${sevColor[v.en]}`}>
+              <b>{c.totals[v.id as 'critical' | 'major' | 'minor']}</b>
+              <span>{v.en}<span class="lang-th"> · {v.th}</span></span>
+            </div>
+          ))}
+        </div>
+        <div class="cs-bar" aria-hidden="true">
+          {c.totals.critical > 0 && <i style={`width:${pct(c.totals.critical)}%;background:#E5484D`}></i>}
+          <i style={`width:${pct(c.totals.major)}%;background:var(--thermal-a)`}></i>
+          <i style={`width:${pct(c.totals.minor)}%;background:#2a9d55`}></i>
+        </div>
+
+        <h3 class="cs-sub"><span class="lang-th">แยกตามหมวดงาน</span><span class="lang-en">By category</span></h3>
+        <ul class="cs-cats">
+          {c.categories.map((k) => (
+            <li><span><span class="lang-th">{k.th}</span><span class="lang-en">{k.en}</span></span><b>{k.count}</b></li>
+          ))}
+        </ul>
+
+        <h2 class="cs-h"><span class="lang-th">ตัวอย่างจุดสำคัญที่พบ</span><span class="lang-en">Key findings</span></h2>
+        <ul class="cs-hl">
+          {c.highlights.map((h) => (
+            <li style={`--sev:${sevColor[h.severity]}`}><span class="tag">{h.severity}</span><span><span class="lang-th">{h.th}</span><span class="lang-en">{h.en}</span></span></li>
+          ))}
+        </ul>
+        <div class="cs-photos">
+          {c.photos.map((p) => (
+            <figure>
+              <img src={p.src} alt={p.caption.th} loading="lazy" />
+              <figcaption><span class="lang-th">{p.caption.th}</span><span class="lang-en">{p.caption.en}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <h2 class="cs-h"><span class="lang-th">ผลตรวจงานระบบ</span><span class="lang-en">Systems results</span></h2>
+        <ul class="cs-sys">
+          {c.systems.map((s) => (
+            <li class={s.result === 'fail' ? 'fail' : 'pass'}>
+              <span class="name"><span class="lang-th">{s.th}</span><span class="lang-en">{s.en}</span></span>
+              <span class="res">{s.result === 'fail'
+                ? <><span class="lang-th">ไม่ผ่าน</span><span class="lang-en">Fail</span></>
+                : <><span class="lang-th">ผ่าน {s.result}</span><span class="lang-en">{s.result} passed</span></>}</span>
+              {s.note && <span class="note"><span class="lang-th">{s.note.th}</span><span class="lang-en">{s.note.en}</span></span>}
+            </li>
+          ))}
+        </ul>
+
+        <div class="cs-take">
+          <span class="k"><span class="lang-th">ข้อสรุป</span><span class="lang-en">Takeaway</span></span>
+          <p><span class="lang-th">{c.takeaway.th}</span><span class="lang-en">{c.takeaway.en}</span></p>
+        </div>
+        <p class="cs-priv"><span class="lang-th">ข้อมูลจากรายงานจริง ไม่ระบุชื่อโครงการ เลขที่บ้าน และข้อมูลลูกค้า</span><span class="lang-en">From a real report. Project name, house number and client details are withheld.</span></p>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="cta-band">
+          <h2><span class="lang-th">อยากรู้ว่าบ้านของคุณมีอะไรต้องแก้?</span><span class="lang-en">Want to know what your home needs fixing?</span></h2>
+          <p><span class="lang-th">ดูตัวอย่างหน้ารายละเอียดจุดที่พบจากรายงานของบ้านหลังนี้ (ปิดข้อมูลแล้ว) หรือคำนวณราคาตรวจบ้านของคุณ</span><span class="lang-en block">See the findings pages from this home's report (redacted), or get a quote for yours.</span></p>
+          <div class="btns">
+            <a class="btn btn-primary btn-lg" href="/pricing"><span class="lang-th">ขอใบเสนอราคาตรวจบ้าน</span><span class="lang-en">Get an Inspection Quote</span></a>
+            <a class="btn btn-ghost btn-lg" href="/sample-report"><span class="lang-th">ดูตัวอย่างรายงาน</span><span class="lang-en">See the sample report</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .cs-wrap { max-width: 900px; }
+  .cs-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+  .cs-facts > div, .cs-take { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px 20px; }
+  .k { display: block; font-family: var(--mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--green-bright); margin-bottom: 6px; }
+  .cs-facts b { color: var(--heading); font-weight: 600; line-height: 1.55; }
+  .cs-h { font-size: 1.4rem; margin: 44px 0 16px; }
+  .cs-sub { font-size: 1rem; margin: 26px 0 10px; color: var(--grey); }
+  .cs-totals { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px; }
+  .cs-totals > div { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--sev, var(--green-bright)); border-radius: var(--radius-sm); padding: 16px; }
+  .cs-totals b { display: block; font-family: var(--mono); font-size: 2rem; color: #fff; line-height: 1.1; }
+  .cs-totals > div > span { color: var(--grey); font-size: .85rem; }
+  .cs-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin-top: 14px; background: var(--panel-2); }
+  .cs-cats, .cs-hl, .cs-sys { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .cs-cats li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding: 8px 0; color: var(--body); font-size: .93rem; }
+  .cs-cats b { font-family: var(--mono); color: var(--heading); }
+  .cs-hl li { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--sev); border-radius: var(--radius-sm); padding: 14px 16px; color: var(--body); font-size: .95rem; line-height: 1.6; }
+  .cs-hl .tag { flex: none; font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sev); margin-top: 3px; min-width: 52px; }
+  .cs-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .cs-photos figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+  .cs-photos img { width: 100%; height: auto; vertical-align: top; }
+  .cs-photos figcaption { padding: 10px 14px; color: var(--grey); font-size: .86rem; }
+  .cs-sys li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 16px; }
+  .cs-sys .name { color: var(--heading); font-weight: 600; }
+  .cs-sys .res { font-family: var(--mono); font-size: .82rem; }
+  .cs-sys .pass .res { color: var(--green-bright); }
+  .cs-sys .fail .res { color: #E5484D; }
+  .cs-sys .note { grid-column: 1 / -1; color: var(--grey); font-size: .88rem; }
+  .cs-take { margin-top: 40px; border-left: 4px solid var(--green-bright); }
+  .cs-take p { margin: 0; color: var(--heading); line-height: 1.7; }
+  .cs-priv { color: var(--faint); font-size: .84rem; margin: 16px 0 0; }
+  @media (max-width: 700px) {
+    .cs-facts, .cs-photos { grid-template-columns: 1fr; }
+    .cs-totals { grid-template-columns: 1fr 1fr; }
+  }
+</style>
