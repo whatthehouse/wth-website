@@ -65,10 +65,11 @@ const services = [
 const homeFaqs = [
   { q: { th: "การตรวจบ้านคืออะไร?", en: "What is a home inspection?" },
     a: { th: "การตรวจสอบสภาพทางกายภาพของบ้านหรือคอนโดอย่างละเอียดโดยผู้เชี่ยวชาญ ครอบคลุมโครงสร้าง ระบบไฟฟ้า ประปา หลังคา และระบบอื่น ๆ เพื่อให้คุณทราบสภาพจริงก่อนรับมอบ", en: "A thorough physical assessment of a property by a qualified professional — structure, electrical, plumbing, roofing and all major systems — so you know the true condition before accepting." } },
-  { q: { th: "ตรวจกี่รอบ?", en: "How many inspection rounds are included?" },
-    a: { th: "2 รอบครับ รอบแรกตรวจก่อนรับมอบ หลังผู้รับเหมาแก้ไขตามรายงานแล้ว เรากลับมาตรวจซ้ำอีกรอบเพื่อยืนยันว่าแก้ครบถ้วน ก่อนคุณเซ็นรับมอบ", en: "2 rounds. An initial pre-handover inspection, then a re-inspection after repairs to confirm everything is fixed before you sign off." } },
+  { q: { th: "ตรวจกี่รอบ?", en: "How many visits are included?" },
+    a: { th: "เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบรวมตรวจซ้ำหลังแก้ไข รอบแรกตรวจก่อนรับมอบ เมื่อผู้รับเหมาหรือโครงการแก้ไขตามรายงานแล้ว เรากลับไปตรวจซ้ำเพื่อยืนยันว่าแก้ครบ ก่อนคุณเซ็นรับมอบ", en: "Choose one or two visits. The two-visit package includes a re-inspection after repairs: we inspect before handover, then come back after the contractor or developer has made repairs to confirm everything is fixed before you sign off." } },
   { q: { th: "ราคาเริ่มต้นเท่าไหร่?", en: "What's the starting price?" },
-    a: { th: "คอนโดเริ่มต้น 2,500 บาท บ้านและทาวน์โฮมเริ่มต้น 5,000 บาท ทุกจำนวนชั้น รวมการตรวจ 2 รอบและรายงาน PDF ไทย-อังกฤษแล้ว", en: "Condos from 2,500 THB, houses and townhomes of any number of storeys from 5,000 THB — including 2 rounds and the bilingual PDF report." } },
+    a: { th: "เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบรวมตรวจซ้ำหลังแก้ไข ราคาเริ่มต้นแพ็กเกจ 2 รอบ: คอนโดไม่เกิน 30 ตร.ม. 2,500 บาท บ้านและทาวน์โฮมทุกจำนวนชั้น ไม่เกิน 120 ตร.ม. 5,000 บาท ราคาเริ่มต้นแพ็กเกจรอบเดียว (พื้นที่เท่ากัน): คอนโด 1,500 บาท บ้าน 3,500 บาท ทุกแพ็กเกจรวมรายงาน PDF ไทย-อังกฤษ", en: "Choose one or two visits. The two-visit package includes a re-inspection after repairs. Two-visit package: from 2,500 THB for a condo up to 30 sq.m. and 5,000 THB for a house or townhome (any number of storeys) up to 120 sq.m. One-visit package, same areas: condo 1,500 THB, house 3,500 THB. Every package includes the bilingual PDF report." },
+    link: { href: "/pricing", th: "ดูตารางค่าบริการทั้งหมด", en: "See the full price table" } },
   { q: { th: "ได้รับรายงานเมื่อไหร่?", en: "When will I receive the report?" },
     a: { th: "ส่งรายงานภายใน 24 ชั่วโมงหลังการตรวจ พร้อมรูปภาพทุกจุดที่พบปัญหาและแนวทางแก้ไข", en: "Within 24 hours of the inspection, with photos of every issue and recommended fixes." } },
   { q: { th: "ให้บริการนอกเชียงใหม่ได้ไหม?", en: "Do you serve areas outside Chiang Mai?" },
@@ -395,8 +396,8 @@ const homeFaqs = [
               </button>
               <div class="faq-a">
                 <p>
-                  <span class="lang-th">{item.a.th}</span>
-                  <span class="lang-en block">{item.a.en}</span>
+                  <span class="lang-th">{item.a.th}{item.link && <> <a href={item.link.href}>{item.link.th} →</a></>}</span>
+                  <span class="lang-en block">{item.a.en}{item.link && <> <a href={item.link.href}>{item.link.en} →</a></>}</span>
                 </p>
               </div>
             </div>
