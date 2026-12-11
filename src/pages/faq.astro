@@ -58,8 +58,8 @@ const faqs = [
     category: { th: "กระบวนการและขั้นตอน", en: "Process & Steps" },
     items: [
       {
-        q: { th: "ตรวจกี่รอบ?", en: "How many inspection rounds are included?" },
-        a: { th: "2 รอบครับ รอบแรกคือตรวจก่อนรับมอบ หลังจากนั้นผู้รับเหมาหรือโครงการแก้ไขตามรายการในรายงาน รอบสองคือตรวจซ้ำเพื่อยืนยันว่าการแก้ไขครบถ้วน ก่อนที่คุณจะเซ็นรับมอบ", en: "2 rounds. The first is the initial pre-handover inspection. After the contractor makes repairs, we return for a re-inspection to confirm everything is fixed before you sign off." },
+        q: { th: "ตรวจกี่รอบ?", en: "How many visits are included?" },
+        a: { th: "เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบรวมตรวจซ้ำหลังแก้ไข รอบแรกตรวจก่อนรับมอบ เมื่อผู้รับเหมาหรือโครงการแก้ไขตามรายงานแล้ว เรากลับไปตรวจซ้ำเพื่อยืนยันว่าแก้ครบ ก่อนคุณเซ็นรับมอบ", en: "Choose one or two visits. The two-visit package includes a re-inspection after repairs: we inspect before handover, then come back after the contractor or developer has made repairs to confirm everything is fixed before you sign off." },
       },
       {
         q: { th: "ถ้าโครงการไม่ยอมแก้ไข ช่วยได้ไหม?", en: "What if the developer refuses to fix the issues?" },
@@ -74,8 +74,9 @@ const faqs = [
         a: { th: "ขอให้เปิดน้ำและไฟในทรัพย์สินให้พร้อมใช้งาน และเตรียมกุญแจหรือสิทธิ์เข้าพื้นที่ให้เรียบร้อย เพื่อให้เราทดสอบระบบไฟฟ้า ประปา และสุขภัณฑ์ได้ครบทุกจุด", en: "Please make sure water and electricity are switched on and arrange keys or access to the unit, so we can fully test the electrical, plumbing and sanitary fixtures." },
       },
       {
-        q: { th: "ถ้าต้องการตรวจรอบเดียว ไม่เอา 2 รอบ ได้ไหม?", en: "Can I choose a single-round inspection instead of two?" },
-        a: { th: "ได้ครับ เรามีแพ็กเกจตรวจรอบเดียวในราคาประหยัดกว่า เหมาะกับผู้ที่ต้องการทราบสภาพเบื้องต้น แต่เราแนะนำแพ็กเกจ 2 รอบเพื่อยืนยันว่าการแก้ไขเสร็จสมบูรณ์ก่อนรับมอบ ทั้งนี้หากเลือกรอบเดียวแล้วมาซื้อรอบที่ 2 เพิ่มภายหลัง จะมีค่าใช้จ่ายสูงกว่าการเลือก 2 รอบตั้งแต่แรก", en: "Yes. We offer a cheaper single-round package for those who just want an initial assessment, but we recommend the 2-round package to confirm all repairs are completed before handover. Note that adding a second round later costs more than choosing the 2-round package from the start." },
+        q: { th: "ถ้าต้องการตรวจรอบเดียว ไม่เอา 2 รอบ ได้ไหม?", en: "Can I book just one visit instead of two?" },
+        a: { th: "ได้ครับ เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบรวมตรวจซ้ำหลังแก้ไข แพ็กเกจรอบเดียวถูกกว่าราคา 2 รอบ (คอนโด 1,000 บาท บ้าน 1,500 บาท) เหมาะกับผู้ที่ต้องการทราบสภาพเบื้องต้น ถ้าต้องการยืนยันว่าแก้ไขครบก่อนรับมอบ เราแนะนำแพ็กเกจ 2 รอบ เพราะหากเลือกรอบเดียวแล้วซื้อตรวจซ้ำภายหลัง (คอนโด 1,500 บาท บ้าน 2,000 บาท) ยอดรวมจะสูงกว่าเลือก 2 รอบตั้งแต่แรก", en: "Yes. Choose one or two visits. The two-visit package includes a re-inspection after repairs. One visit costs 1,000 THB less for a condo and 1,500 THB less for a house. To have repairs checked before handover, we recommend two visits: adding the re-inspection later (condo 1,500 THB, house 2,000 THB) costs more in total." },
+        link: { href: "/pricing", th: "ดูตารางค่าบริการทั้งหมด", en: "See the full price table" },
       },
     ],
   },
@@ -84,7 +85,8 @@ const faqs = [
     items: [
       {
         q: { th: "ราคาเริ่มต้นเท่าไหร่?", en: "What's the starting price?" },
-        a: { th: "คอนโดเริ่มต้น 2,500 บาท บ้านและทาวน์โฮมเริ่มต้น 5,000 บาท ทุกจำนวนชั้น ราคารวมการตรวจ 2 รอบและรายงาน PDF ไทย-อังกฤษแล้ว สามารถคำนวณราคาตามขนาดพื้นที่ได้ที่หน้า ค่าบริการ", en: "Condos start from 2,500 THB; houses and townhomes of any number of storeys from 5,000 THB. All prices include 2 inspection rounds and the bilingual PDF report. Use our price calculator on the Pricing page." },
+        a: { th: "เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบรวมตรวจซ้ำหลังแก้ไข ราคาเริ่มต้นแพ็กเกจ 2 รอบ: คอนโดไม่เกิน 30 ตร.ม. 2,500 บาท บ้านและทาวน์โฮมทุกจำนวนชั้น ไม่เกิน 120 ตร.ม. 5,000 บาท ราคาเริ่มต้นแพ็กเกจรอบเดียว (พื้นที่เท่ากัน): คอนโด 1,500 บาท บ้าน 3,500 บาท ทุกแพ็กเกจรวมรายงาน PDF ไทย-อังกฤษ", en: "Choose one or two visits. The two-visit package includes a re-inspection after repairs. Two-visit package: from 2,500 THB for a condo up to 30 sq.m. and 5,000 THB for a house or townhome (any number of storeys) up to 120 sq.m. One-visit package, same areas: condo 1,500 THB, house 3,500 THB. Every package includes the bilingual PDF report." },
+        link: { href: "/pricing", th: "ดูตารางค่าบริการทั้งหมด", en: "See the full price table" },
       },
       {
         q: { th: "ชำระเงินอย่างไร?", en: "How do I pay?" },
@@ -140,7 +142,11 @@ const faqSchema = {
     cat.items.map((item) => ({
       "@type": "Question",
       "name": item.q.th,
-      "acceptedAnswer": { "@type": "Answer", "text": item.a.th },
+      "acceptedAnswer": {
+        "@type": "Answer",
+        // keep in step with what the reader sees, including the pricing link
+        "text": item.link ? `${item.a.th} <a href="https://whatthehouse.net${item.link.href}">${item.link.th}</a>` : item.a.th,
+      },
     }))
   ),
 };
@@ -205,8 +211,8 @@ const faqSchema = {
                       </button>
                       <div class="faq-a">
                         <p>
-                          <span class="lang-th">{item.a.th}</span>
-                          <span class="lang-en block">{item.a.en}</span>
+                          <span class="lang-th">{item.a.th}{item.link && <> <a href={item.link.href}>{item.link.th} →</a></>}</span>
+                          <span class="lang-en block">{item.a.en}{item.link && <> <a href={item.link.href}>{item.link.en} →</a></>}</span>
                         </p>
                       </div>
                     </div>
