@@ -29,10 +29,10 @@ export const servicePages: ServicePage[] = [
     slug: 'handover',
     title: { th: 'ตรวจรับบ้านและคอนโดก่อนรับมอบ', en: 'Home & Condo Handover Inspection' },
     metaTitle: 'ตรวจรับบ้าน ตรวจรับคอนโดก่อนรับมอบ เชียงใหม่ | WHAT THE HOUSE',
-    metaDesc: `ตรวจรับบ้านและคอนโดใหม่จากโครงการก่อนเซ็นรับมอบ ตรวจ 2 รอบ รายงาน PDF ไทยและอังกฤษใน 24 ชม. คอนโดเริ่ม ${fmt(from('condo'))} บาท บ้านเริ่ม ${fmt(from('house'))} บาท | Handover inspection Chiang Mai`,
+    metaDesc: `ตรวจรับบ้านและคอนโดใหม่จากโครงการก่อนเซ็นรับมอบ เลือกตรวจได้ 1 หรือ 2 รอบ รายงาน PDF ไทยและอังกฤษใน 24 ชม. แพ็กเกจ 2 รอบ คอนโดเริ่ม ${fmt(from('condo'))} บาท บ้านเริ่ม ${fmt(from('house'))} บาท | Handover inspection Chiang Mai`,
     lead: {
-      th: 'ตรวจบ้านหรือคอนโดใหม่ก่อนเซ็นรับมอบจากโครงการ ทุกจุดที่พบมีรูป ตำแหน่ง และระดับความรุนแรง ใช้แจ้งโครงการให้แก้ได้ทันที แพ็กเกจหลักตรวจ 2 รอบ รอบแรกหาจุดบกพร่อง รอบสองกลับไปตรวจหลังโครงการแก้',
-      en: "We inspect your new house or condo before you sign for it. Every finding has photos, a location and a severity rating, ready to hand to the developer. The main package covers 2 rounds: the first finds the defects, the second checks the developer's repairs.",
+      th: 'ตรวจบ้านหรือคอนโดใหม่ก่อนเซ็นรับมอบจากโครงการ ทุกจุดที่พบมีรูป ตำแหน่ง และระดับความรุนแรง ใช้แจ้งโครงการให้แก้ได้ทันที เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบรวมตรวจซ้ำหลังแก้ไข รอบแรกหาจุดบกพร่อง รอบสองกลับไปตรวจหลังโครงการแก้',
+      en: "We inspect your new house or condo before you sign for it. Every finding has photos, a location and a severity rating, ready to hand to the developer. Choose one or two visits. The two-visit package includes a re-inspection after repairs: the first visit finds the defects, the second checks the developer's repairs.",
     },
     forWho: [
       { th: 'ผู้ซื้อบ้านเดี่ยว บ้านแฝด ทาวน์โฮม หรือคอนโดใหม่จากโครงการ', en: 'Buyers of a new detached house, semi-detached, townhome or condo from a developer' },
@@ -60,8 +60,8 @@ export const servicePages: ServicePage[] = [
     ],
     showcase: true,
     price: {
-      headline: { th: `คอนโดเริ่ม ${fmt(from('condo'))} บาท · บ้านเริ่ม ${fmt(from('house'))} บาท`, en: `Condos from ${fmt(from('condo'))} THB · houses from ${fmt(from('house'))} THB` },
-      detail: { th: 'ราคาแพ็กเกจตรวจ 2 รอบ คิดตามพื้นที่ใช้สอย คำนวณใบเสนอราคาเองได้ทันที', en: '2-round package, priced by usable area. Get an instant quote online.' },
+      headline: { th: `แพ็กเกจ 2 รอบ: คอนโดเริ่ม ${fmt(from('condo'))} บาท · บ้านเริ่ม ${fmt(from('house'))} บาท`, en: `Two-visit package: condos from ${fmt(from('condo'))} THB · houses from ${fmt(from('house'))} THB` },
+      detail: { th: 'เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบรวมตรวจซ้ำหลังแก้ไข ราคาคิดตามพื้นที่ใช้สอย คำนวณใบเสนอราคาเองได้ทันที', en: 'Choose one or two visits. The two-visit package includes a re-inspection after repairs. Priced by usable area. Get an instant quote online.' },
       cta: 'pricing',
     },
     related: ['existing-home', 'leak-moisture', 'electrical'],
@@ -105,7 +105,7 @@ export const servicePages: ServicePage[] = [
     },
     price: {
       headline: { th: `ราคาตามตารางตรวจบ้าน + ทรัพย์มือสอง (คอนโด +${fmt(addOn('used-condo'))} / บ้าน +${fmt(addOn('used-house'))} บาท)`, en: `Standard rate + second-hand surcharge (condo +${fmt(addOn('used-condo'))} / house +${fmt(addOn('used-house'))} THB)` },
-      detail: { th: 'เลือกตรวจรอบเดียวหรือ 2 รอบได้ คำนวณใบเสนอราคาเองได้ทันที', en: 'Choose a single round or 2 rounds. Get an instant quote online.' },
+      detail: { th: 'เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบรวมตรวจซ้ำหลังแก้ไข คำนวณใบเสนอราคาเองได้ทันที', en: 'Choose one or two visits. The two-visit package includes a re-inspection after repairs. Get an instant quote online.' },
       cta: 'pricing',
     },
     related: ['handover', 'leak-moisture', 'electrical'],
