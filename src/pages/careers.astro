@@ -33,12 +33,39 @@ const groups = [
     },
   },
 ];
+
+// Google job listing data. Built from the text shown on this page to keep the two in step.
+// baseSalary is left out until the owner confirms the pay; never guess it.
+const job = groups[0];
+const jobSchema = {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": "ผู้ตรวจบ้าน (Home Inspector)",
+  "description": [
+    "<p>" + job.role.th + "</p>",
+    "<p>รูปแบบงาน: ฟรีแลนซ์ พื้นที่เชียงใหม่</p>",
+    "<ul>" + job.reqs.th.map((r) => "<li>" + r + "</li>").join("") + "</ul>",
+  ].join(""),
+  "datePosted": "2026-09-11",
+  "employmentType": "CONTRACTOR",
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "WHAT THE HOUSE",
+    "sameAs": "https://whatthehouse.net",
+    "logo": "https://whatthehouse.net/assets/img/wth-logo.png",
+  },
+  "jobLocation": {
+    "@type": "Place",
+    "address": { "@type": "PostalAddress", "addressLocality": "เชียงใหม่", "addressRegion": "เชียงใหม่", "addressCountry": "TH" },
+  },
+};
 ---
 <BaseLayout
   title="ร่วมงานกับเรา | สมัครผู้ตรวจบ้าน | WHAT THE HOUSE"
-  description="ร่วมทีม WHAT THE HOUSE — เปิดรับผู้ตรวจบ้านร่วมทีมตรวจหน้างานในเชียงใหม่ ดูคุณสมบัติและสมัครออนไลน์ | Careers at WHAT THE HOUSE Chiang Mai"
+  description="ร่วมทีม WHAT THE HOUSE — เปิดรับผู้ตรวจบ้านฟรีแลนซ์ ตรวจหน้างานในเชียงใหม่ ดูคุณสมบัติและสมัครออนไลน์ | Careers at WHAT THE HOUSE Chiang Mai"
 >
   <Header />
+  <script type="application/ld+json" set:html={JSON.stringify(jobSchema)} />
   <main>
 
     <!-- ============ PAGE HERO ============ -->
@@ -47,7 +74,7 @@ const groups = [
         <p class="breadcrumb"><a href="/">หน้าแรก</a> / <span class="lang-th">ร่วมงานกับเรา</span><span class="lang-en">Careers</span></p>
         <span class="eyebrow"><span class="lang-th">ร่วมงานกับเรา</span><span class="lang-en">Careers</span></span>
         <h1><span class="lang-th">มาสร้างมาตรฐาน<br>การตรวจบ้านไปด้วยกัน</span><span class="lang-en">Build the standard of home inspection with us</span></h1>
-        <p><span class="lang-th">ตอนนี้เรากำลังเปิดรับ "ผู้ตรวจบ้าน" ร่วมทีม — ดูคุณสมบัติด้านล่าง แล้วสมัครออนไลน์ได้เลย</span><span class="lang-en block">We're currently hiring a Home Inspector to join the team — check the qualifications below, then apply online.</span></p>
+        <p><span class="lang-th">ตอนนี้เรากำลังเปิดรับ "ผู้ตรวจบ้านฟรีแลนซ์" ร่วมทีม — ดูคุณสมบัติด้านล่าง แล้วสมัครออนไลน์ได้เลย</span><span class="lang-en block">We're currently looking for a freelance Home Inspector to join the team — check the qualifications below, then apply online.</span></p>
         <div class="btns" style="justify-content:center;margin-top:26px">
           <a class="btn btn-primary btn-lg" href="/careers/apply"><span class="lang-th">สมัครร่วมงาน</span><span class="lang-en">Apply now</span></a>
         </div>
@@ -74,7 +101,7 @@ const groups = [
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="lang-th">ตำแหน่งที่เปิดรับ</span><span class="lang-en">Open position</span></span>
-          <h2 class="section-title"><span class="lang-th">ตอนนี้เราเปิดรับ "ผู้ตรวจบ้าน"</span><span class="lang-en">We're hiring a Home Inspector</span></h2>
+          <h2 class="section-title"><span class="lang-th">ตอนนี้เราเปิดรับ "ผู้ตรวจบ้านฟรีแลนซ์"</span><span class="lang-en">We're looking for a freelance Home Inspector</span></h2>
         </div>
         <div class="job-list">
           {groups.map((g) => (
@@ -82,6 +109,7 @@ const groups = [
               <div class="job-head">
                 <h3><span class="lang-th">{g.title.th}</span><span class="lang-en">{g.title.en}</span></h3>
               </div>
+              <p class="job-type"><span class="lang-th">ฟรีแลนซ์ · เชียงใหม่</span><span class="lang-en">Freelance · Chiang Mai</span></p>
               <p class="job-desc"><span class="lang-th">{g.role.th}</span><span class="lang-en block">{g.role.en}</span></p>
               <ul class="job-reqs">
                 {g.reqs.th.map((r, i) => (
@@ -127,6 +155,7 @@ const groups = [
 .job { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
 .job-head h3 { font-size: 1.2rem; margin: 0 0 4px; letter-spacing: -.02em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .gp-no { font-family: var(--mono); font-size: .78rem; color: var(--green-bright); border: 1px solid rgba(47,224,124,.3); border-radius: 8px; padding: 3px 9px; }
+.job-type { margin: 4px 0 0; color: var(--green-bright); font-size: .9rem; font-weight: 600; }
 .job-desc { color: var(--grey); font-size: .95rem; margin: 6px 0 18px; }
 .job-reqs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
 .job-reqs li { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--body); }
