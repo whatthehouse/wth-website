@@ -255,6 +255,8 @@ const serviceOptions = [
               action="/contact?success=1"
             >
               <input type="hidden" name="form-name" value="contact" />
+              <!-- email subject of the Netlify notification; the script adds the customer's name -->
+              <input type="hidden" name="subject" id="fSubject" value="ลูกค้าติดต่อใหม่จากเว็บ" />
               <div class="honey" aria-hidden="true">
                 <label>Company (leave blank): <input name="company" tabindex="-1" autocomplete="off" /></label>
               </div>
@@ -747,6 +749,7 @@ const serviceOptions = [
       const form = document.getElementById('contactForm');
       if (ok) ok.style.display = 'flex';
       if (form) (form as HTMLFormElement).style.display = 'none';
+      ok?.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
 
     const form = document.getElementById('contactForm') as HTMLFormElement;
@@ -755,6 +758,9 @@ const serviceOptions = [
     form.addEventListener('submit', function (e) {
       const hp = form.querySelector('input[name="company"]') as HTMLInputElement;
       if (hp && hp.value) { e.preventDefault(); return; }
+      const subject = document.getElementById('fSubject') as HTMLInputElement;
+      const name = (document.getElementById('fname') as HTMLInputElement).value.trim();
+      if (name) subject.value = 'ลูกค้าติดต่อใหม่จากเว็บ — ' + name;
     });
   })();
 </script>
