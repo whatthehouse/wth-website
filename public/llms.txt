@@ -13,9 +13,10 @@
 
 ## Pricing (starting prices; every package includes the bilingual PDF report)
 - Choose one or two visits. The two-visit package includes a re-inspection after repairs.
-- Two-visit package: condominium from 2,500 THB (up to 30 sq.m.); house (detached, semi-detached or townhome, any number of storeys) from 5,000 THB (up to 120 sq.m.), priced by total usable area
-- One-visit package: condominium from 1,500 THB; house from 3,500 THB (same areas) — 1,000 THB (condo) / 1,500 THB (house) less than the two-visit price
+- Two-visit package: condominium from 3,000 THB (up to 30 sq.m.); house (detached, semi-detached or townhome, any number of storeys) from 5,000 THB (up to 120 sq.m.), priced by total usable area
+- One-visit package: condominium from 2,000 THB; house from 3,500 THB (same areas) — 1,000 THB (condo) / 1,500 THB (house) less than the two-visit price
 - Add-ons: pool inspection +1,500 THB, solar system inspection +3,000 THB (houses); second-hand property +500 THB (condo) / +1,000 THB (house)
+- Problem diagnosis (priced per problem, same for condo and house, PDF report included): water leak/seepage 2,500 THB, roof leak 3,000 THB, settlement/structural cracks 3,500 THB (assessed by an engineer), electrical 2,500 THB, plumbing 2,500 THB, damp/mould 2,500 THB; each extra problem on the same visit +1,500 THB
 - Full self-service price calculator and instant PDF quotation at the pricing page.
 
 ## Services

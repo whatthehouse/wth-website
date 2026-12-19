@@ -36,7 +36,7 @@ const services = [
       th: ["วินิจฉัยสาเหตุน้ำรั่วและน้ำซึม","ตรวจสอบรอยแตกร้าวในผนังและโครงสร้าง","ประเมินการทรุดตัวของพื้นและฐานราก","ตรวจสอบปัญหาระบบไฟฟ้าและประปา","ใช้อุปกรณ์เฉพาะทาง เช่น กล้องความร้อน","จัดทำรายงานพร้อมแนวทางแก้ไขที่ชัดเจน"],
       en: ["Diagnose sources of water leaks and seepage","Inspect wall and structural cracks","Assess floor and foundation settlement","Identify electrical and plumbing faults","Specialist tools including thermal imaging","Report with clear, actionable repair guidance"]
     },
-    highlight: { th: "แก้ถูกจุด ไม่เสียเงินซ่อมซ้ำไปเรื่อย ๆ", en: "Fix it right the first time — stop paying for repeat repairs" }
+    highlight: { th: "แก้ถูกจุด ไม่เสียเงินซ่อมซ้ำไปเรื่อย ๆ · เริ่มต้น 2,500 บาทต่อปัญหา รวมรายงาน PDF", en: "Fix it right the first time — from 2,500 THB per problem, PDF report included" }
   },
 ];
 ---
@@ -161,10 +161,16 @@ const services = [
                       <a href="/sample-report" class="sh-sample"><span class="lang-th">ดูตัวอย่างรายงาน</span><span class="lang-en">See a sample report</span> →</a>
                     </Fragment>
                   ) : (
-                    <a href="/contact" class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center">
-                      <span class="lang-th">ขอใบเสนอราคา</span>
-                      <span class="lang-en">Get a Quote</span>
-                    </a>
+                    <Fragment>
+                      <a href="/contact" class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center">
+                        <span class="lang-th">จองบริการนี้</span>
+                        <span class="lang-en">Book this service</span>
+                      </a>
+                      <a href="/pricing#diagnosis" class="btn btn-ghost" style="margin-top:8px;width:100%;justify-content:center">
+                        <span class="lang-th">ดูราคา</span>
+                        <span class="lang-en">View pricing</span>
+                      </a>
+                    </Fragment>
                   )}
                 </div>
               </div>
