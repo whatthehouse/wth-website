@@ -20,6 +20,7 @@ const portfolio = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/portfolio' }),
   schema: z.object({
     order: z.number().default(0),
+    draft: z.boolean().default(false),
     type: z.enum(['house', 'condo', 'supervision', 'defect']),
     tagTh: z.string(),
     tagEn: z.string(),

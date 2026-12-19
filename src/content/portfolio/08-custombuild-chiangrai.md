@@ -1,4 +1,5 @@
 ---
+draft: true
 order: 8
 type: supervision
 tagTh: ควบคุมงาน
