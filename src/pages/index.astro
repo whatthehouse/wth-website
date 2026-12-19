@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import settings from '../data/settings.json';
 import { caseStudies } from '../data/case-studies';
 
-const projects = (await getCollection('portfolio'))
+const projects = (await getCollection('portfolio', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 6)
   .map((p) => ({
@@ -36,29 +36,9 @@ const services = [
     desc: { th: "รู้ทุกจุดที่ต้องแก้ก่อนเซ็นรับมอบ ตรวจครบทุกระบบพร้อมรายงานภาพถ่ายที่ใช้เจรจากับโครงการได้จริง", en: "Know every defect before you sign — every system checked, with a photo report you can negotiate with." },
   },
   {
-    href: "/services#s2", img: "/assets/img/services/service-supervision.webp",
-    title: { th: "ควบคุมงานสร้างบ้าน", en: "Home Construction Supervision" },
-    desc: { th: "ติดตามความคืบหน้าและตรวจคุณภาพตามงวด เพื่อให้แก้ไขได้ก่อนงานถูกปิดทับ", en: "Track progress and quality each phase — so issues get fixed before they're sealed over." },
-  },
-  {
-    href: "/services#s3", img: "/assets/img/services/service-planning.webp",
-    title: { th: "วางแผนก่อนสร้างบ้าน", en: "Pre-Construction Planning" },
-    desc: { th: "ตรวจแบบ ฟังก์ชัน วัสดุ และ BOQ ช่วยลดจุดพลาดก่อนเซ็นสัญญาและเริ่มก่อสร้าง", en: "Review plans, function, materials and BOQ — cutting costly mistakes before you sign and build." },
-  },
-  {
-    href: "/services#s4", img: "/assets/img/services/service-renovation.webp",
-    title: { th: "ที่ปรึกษางานต่อเติม", en: "Renovation & Extension Advisory" },
-    desc: { th: "ต่อเติมได้อย่างมั่นใจ ประเมินความเป็นไปได้และคุมคุณภาพงาน ให้ตรงตามมาตรฐานที่ควรจะเป็น", en: "Extend with confidence — feasibility checks plus quality control throughout the work." },
-  },
-  {
     href: "/services#s5", img: "/assets/img/services/service-diagnosis.webp",
     title: { th: "ตรวจหาสาเหตุปัญหาบ้าน", en: "Home Problem Diagnosis" },
     desc: { th: "ตรวจหาสาเหตุน้ำรั่ว น้ำซึม ผนังแตกร้าว และปัญหาระบบ พร้อมแนวทางแก้ไขที่ทำได้จริง", en: "Find the real cause of leaks, cracks and system faults — with a clear, workable fix plan." },
-  },
-  {
-    href: "/services#s6", img: "/assets/img/services/service-contractor.webp",
-    title: { th: "ตรวจคุณภาพงานผู้รับเหมา", en: "Contractor Work Quality Check" },
-    desc: { th: "ตรวจคุณภาพงานให้ได้มาตรฐานก่อนจ่ายเงินงวดสุดท้าย ในฐานะคนกลางที่เป็นธรรม", en: "Verify the work meets standard before the final payment — as a fair, independent third party." },
   },
 ];
 
@@ -147,10 +127,10 @@ const homeFaqs = [
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="lang-th">บริการของเรา</span><span class="lang-en">Our Services</span></span>
-          <h2 class="section-title"><span class="lang-th">ดูแลบ้านของคุณ<br>ตั้งแต่ก่อนสร้างจนถึงหลังเข้าอยู่</span><span class="lang-en">Caring for your home — from blueprint to move-in</span></h2>
-          <p><span class="lang-th">ไม่ว่าคุณกำลังสร้าง กำลังจะรับมอบ หรือมีปัญหาบ้านอยู่แล้ว เรามีบริการที่ช่วยให้คุณตัดสินใจได้อย่างมั่นใจในทุกขั้นตอน</span><span class="lang-en block">Whether you're building, about to accept a home, or facing a problem — we help you decide with confidence at every stage.</span></p>
+          <h2 class="section-title"><span class="lang-th">ดูแลบ้านของคุณ<br>ตั้งแต่ก่อนรับมอบจนถึงหลังเข้าอยู่</span><span class="lang-en">Caring for your home — from handover to everyday living</span></h2>
+          <p><span class="lang-th">ไม่ว่าคุณกำลังจะรับมอบ จะซื้อบ้านมือสอง หรือมีปัญหาบ้านอยู่แล้ว เรามีบริการที่ช่วยให้คุณตัดสินใจได้อย่างมั่นใจในทุกขั้นตอน</span><span class="lang-en block">Whether you're about to accept a home, buying second-hand, or facing a problem — we help you decide with confidence at every stage.</span></p>
         </div>
-        <div class="grid grid-3">
+        <div class="grid grid-2">
           {services.map((s) => (
             <a class="card svc-card" href={s.href}>
               <img class="svc-bg" src={s.img} alt="" loading="lazy" onerror="this.remove()" />
@@ -214,8 +194,8 @@ const homeFaqs = [
             <span class="big">INDEPENDENT</span>
             <h3><span class="lang-th">เป็นกลางจริง</span><span class="lang-en">Truly independent</span></h3>
             <p>
-              <span class="lang-th">ไม่รับค่าคอมมิชชันจากช่าง ผู้รับเหมา หรือโครงการ ไม่เสนองานก่อสร้างหรืองานซ่อมระหว่างตรวจ และไม่ตรวจหรือคุมงานบ้านที่บริษัทในเครือของเราสร้าง</span>
-              <span class="lang-en block">We take no commissions from tradespeople, contractors or developers, pitch no building or repair work during an inspection, and never inspect or supervise a home built by our own sister company.</span>
+              <span class="lang-th">ไม่รับค่าคอมมิชชันจากช่าง ผู้รับเหมา หรือโครงการ ไม่เสนองานก่อสร้างหรืองานซ่อมระหว่างตรวจ และไม่ตรวจบ้านที่บริษัทในเครือของเราสร้าง</span>
+              <span class="lang-en block">We take no commissions from tradespeople, contractors or developers, pitch no building or repair work during an inspection, and never inspect a home built by our own sister company.</span>
             </p>
           </div>
           <div class="pillar">

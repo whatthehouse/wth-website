@@ -4,3 +4,14 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Construction supervision is no longer offered by WTH (2026-12-19)
+[[redirects]]
+  from = "/blog/คุมงานก่อสร้างบ้านคืออะไร/*"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/คุมงานก่อสร้างบ้านคืออะไร"
+  to = "/blog/"
+  status = 301

@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import { caseStudies } from '../data/case-studies';
 
-const projects = (await getCollection('portfolio'))
+const projects = (await getCollection('portfolio', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
   .map((p) => ({
     id: p.id,
@@ -23,7 +23,6 @@ const filters = [
   { key: "all",        th: "ทั้งหมด",       en: "All" },
   { key: "house",      th: "บ้าน/ทาวน์เฮ้าส์", en: "House" },
   { key: "condo",      th: "คอนโด",         en: "Condo" },
-  { key: "supervision",th: "ควบคุมงาน",     en: "Supervision" },
   { key: "defect",     th: "ตรวจปัญหา",     en: "Defect" },
 ];
 ---
@@ -40,7 +39,7 @@ const filters = [
         <p class="breadcrumb"><a href="/">หน้าแรก</a> / <span class="lang-th">ผลงาน</span><span class="lang-en">Portfolio</span></p>
         <span class="eyebrow"><span class="lang-th">ผลงานของเรา</span><span class="lang-en">Our Portfolio</span></span>
         <h1><span class="lang-th">กว่า 1,000 หลัง<br>ที่เราดูแลมาแล้ว</span><span class="lang-en">Over 1,000 properties<br>inspected and counting</span></h1>
-        <p><span class="lang-th">ตัวอย่างผลงานการตรวจบ้าน คอนโด และการควบคุมงานก่อสร้างในเชียงใหม่และภาคเหนือ</span><span class="lang-en block">A selection of our home, condo and construction supervision work across Chiang Mai and Northern Thailand.</span></p>
+        <p><span class="lang-th">ตัวอย่างผลงานการตรวจบ้านและคอนโดในเชียงใหม่และภาคเหนือ</span><span class="lang-en block">A selection of our home and condo inspection work across Chiang Mai and Northern Thailand.</span></p>
       </div>
     </section>
 

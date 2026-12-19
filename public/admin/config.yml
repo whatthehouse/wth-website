@@ -43,6 +43,7 @@ collections:
     sortable_fields: ["order", "title", "type"]
     fields:
       - { label: "ลำดับการแสดงผล", name: "order", widget: "number", default: 0, hint: "ตัวเลขน้อยแสดงก่อน" }
+      - { label: "ซ่อนจากหน้าเว็บ", name: "draft", widget: "boolean", default: false, required: false }
       - label: "ประเภทผลงาน"
         name: "type"
         widget: "select"
