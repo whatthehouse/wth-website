@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import settings from '../data/settings.json';
-import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT, ROUND2_LATER, onePrice, types, options, included, extras, customQuote, terms } from '../data/pricing-data';
+import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT, ROUND2_LATER, onePrice, types, options, included, extras, customQuote, terms, diagnosis, diagnosisNotes } from '../data/pricing-data';
 ---
 <BaseLayout
   title="ค่าบริการตรวจบ้าน ตรวจคอนโด | คำนวณราคา + ใบเสนอราคา PDF | WHAT THE HOUSE"
-  description="อัตราค่าบริการตรวจรับบ้านและคอนโดเชียงใหม่ เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบ คอนโดเริ่มต้น 2,500 บาท บ้านเริ่มต้น 5,000 บาท คำนวณราคาตามพื้นที่และดาวน์โหลดใบเสนอราคา PDF ได้ทันที | Home Inspection Pricing Chiang Mai"
+  description="อัตราค่าบริการตรวจรับบ้านและคอนโดเชียงใหม่ เลือกตรวจได้ 1 หรือ 2 รอบ แพ็กเกจ 2 รอบ คอนโดเริ่มต้น 3,000 บาท บ้านเริ่มต้น 5,000 บาท คำนวณราคาตามพื้นที่และดาวน์โหลดใบเสนอราคา PDF ได้ทันที | Home Inspection Pricing Chiang Mai"
 >
   <Header />
   <main>
@@ -217,8 +217,43 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT, ROUND2_LATER, onePrice, ty
       </div>
     </section>
 
+    <!-- ============ PROBLEM DIAGNOSIS ============ -->
+    <section class="section" id="diagnosis">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="lang-th">ตรวจหาสาเหตุปัญหาบ้าน</span><span class="lang-en">Home problem diagnosis</span></span>
+          <h2 class="section-title"><span class="lang-th">ราคาตรวจหาสาเหตุ คิดตามปัญหา</span><span class="lang-en">Diagnosis, priced per problem</span></h2>
+        </div>
+        <div class="two-col">
+          <div class="info-card">
+            <table class="price-tbl extras-tbl">
+              <tbody>
+                {diagnosis.map((d) => (
+                  <tr>
+                    <td>
+                      <span class="lang-th">{d.th}<span class="ex-sub">{d.scopeTh}</span></span>
+                      <span class="lang-en">{d.en}<span class="ex-sub">{d.scopeEn}</span></span>
+                    </td>
+                    <td class="price-cell">{d.price.toLocaleString()} ฿</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="info-card">
+            <h3><span class="lang-th">เงื่อนไข</span><span class="lang-en">Conditions</span></h3>
+            <ul class="tick-list">
+              {diagnosisNotes.th.map((t, i) => (
+                <li><span class="nc">•</span><span><span class="lang-th">{t}</span><span class="lang-en block">{diagnosisNotes.en[i]}</span></span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ EXTRAS + CUSTOM QUOTE ============ -->
-    <section class="section">
+    <section class="section soft">
       <div class="container">
         <div class="two-col">
           <div class="info-card">
@@ -250,7 +285,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT, ROUND2_LATER, onePrice, ty
     </section>
 
     <!-- ============ TERMS ============ -->
-    <section class="section soft">
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="lang-th">เงื่อนไขการใช้บริการ</span><span class="lang-en">Service terms</span></span>
@@ -267,7 +302,7 @@ import { VAT_NOTE, QUOTE_VALID_DAYS, ROUND1_DISCOUNT, ROUND2_LATER, onePrice, ty
     </section>
 
     <!-- ============ CTA ============ -->
-    <section class="section">
+    <section class="section soft">
       <div class="container">
         <div class="cta-band">
           <h2><span class="lang-th">พร้อมจองคิวตรวจบ้านแล้วหรือยัง?</span><span class="lang-en">Ready to book your inspection?</span></h2>

@@ -1,12 +1,13 @@
 // Dedicated service pages (/services/<slug>). Owner confirmed 2026-12-07 that
 // all four are services WTH actually sells. Prices come from pricing-data.ts;
 // services without a published rate say "quote" — never invent a price.
-import { types, options } from './pricing-data';
+import { types, options, diagnosis, DIAG_EXTRA } from './pricing-data';
 import type { TH_EN } from './inspection';
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 const from = (id: string) => types.find((t) => t.id === id)!.tiers[0].price as number;
 const addOn = (id: string) => options.find((o) => o.id === id)!.add;
+const diag = (id: string) => diagnosis.find((d) => d.id === id)!.price;
 
 export type ServicePage = {
   slug: string;
@@ -148,8 +149,8 @@ export const servicePages: ServicePage[] = [
       en: "This is a non-destructive inspection. Sometimes the source is inside a closed-up area — we'll tell you plainly how far it can be confirmed and where a contractor would need to open up.",
     },
     price: {
-      headline: { th: 'ขอใบเสนอราคา', en: 'Quote on request' },
-      detail: { th: 'ราคาขึ้นกับขนาดพื้นที่และจำนวนจุดที่ต้องตรวจ ส่งรูปจุดที่มีปัญหามาทาง LINE เพื่อประเมินราคาได้', en: 'Depends on the area and the number of problem spots. Send photos on LINE for a quote.' },
+      headline: { th: `น้ำรั่ว/ซึม ${fmt(diag('leak'))} บาท · หลังคารั่ว ${fmt(diag('roof'))} บาท · ความชื้น/เชื้อรา ${fmt(diag('damp'))} บาท`, en: `Leak/seepage ${fmt(diag('leak'))} THB · roof leak ${fmt(diag('roof'))} THB · damp/mould ${fmt(diag('damp'))} THB` },
+      detail: { th: `ราคาเดียวกันทั้งคอนโดและบ้าน รวมรายงาน PDF ตรวจหลายปัญหาในครั้งเดียว +${fmt(DIAG_EXTRA)} บาทต่อเรื่อง ส่งรูปจุดที่มีปัญหามาทาง LINE เพื่อจองคิวได้`, en: `Same price for condos and houses, PDF report included. Each extra problem on the same visit +${fmt(DIAG_EXTRA)} THB. Send photos on LINE to book.` },
       cta: 'quote',
     },
     related: ['electrical', 'existing-home', 'handover'],
@@ -192,8 +193,8 @@ export const servicePages: ServicePage[] = [
       en: "We inspect and report; we don't carry out repairs — those should be done by an electrician. Wiring concealed in walls is not opened up.",
     },
     price: {
-      headline: { th: 'ขอใบเสนอราคา', en: 'Quote on request' },
-      detail: { th: 'ราคาขึ้นกับขนาดบ้านและจำนวนวงจร ทักมาทาง LINE เพื่อประเมินราคาได้', en: 'Depends on the size of the home and number of circuits. Message us on LINE for a quote.' },
+      headline: { th: `ตรวจระบบไฟฟ้า ${fmt(diag('electrical'))} บาท`, en: `Electrical check ${fmt(diag('electrical'))} THB` },
+      detail: { th: `ราคาเดียวกันทั้งคอนโดและบ้าน รวมรายงาน PDF ตรวจปัญหาอื่นเพิ่มในครั้งเดียว +${fmt(DIAG_EXTRA)} บาทต่อเรื่อง ทักมาทาง LINE เพื่อจองคิวได้`, en: `Same price for condos and houses, PDF report included. Each extra problem on the same visit +${fmt(DIAG_EXTRA)} THB. Message us on LINE to book.` },
       cta: 'quote',
     },
     related: ['leak-moisture', 'existing-home', 'handover'],

@@ -34,7 +34,7 @@ export const types = [
     th: 'คอนโดมิเนียม', en: 'Condominium',
     icon: `<svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M8 3v18M16 3v18M2 9h20M2 15h20"/></svg>`,
     tiers: [
-      { max: 30,  price: 2500,  th: 'ไม่เกิน 30 ตร.ม.', en: 'Up to 30 sq.m.' },
+      { max: 30,  price: 3000,  th: 'ไม่เกิน 30 ตร.ม.', en: 'Up to 30 sq.m.' },
       { max: 50,  price: 3500,  th: '31–50 ตร.ม.',      en: '31–50 sq.m.' },
       { max: 70,  price: 4500,  th: '51–70 ตร.ม.',      en: '51–70 sq.m.' },
       { max: 100, price: 5500,  th: '71–100 ตร.ม.',     en: '71–100 sq.m.' },
@@ -105,6 +105,45 @@ export const extras = [
   { th: 'ตรวจระบบโซลาร์เซลล์',                    en: 'Solar panel system inspection',       price: { th: '3,000 บาท', en: '3,000 THB' } },
   { th: 'เดินทางนอกเชียงใหม่',                    en: 'Travel outside Chiang Mai',     price: { th: 'คิดตามระยะทาง', en: 'By distance' } },
 ];
+
+// ── Problem diagnosis (ตรวจหาสาเหตุปัญหาบ้าน) — owner-approved 2026-12-19 ──────
+// Priced per problem, same for condo and house, bilingual PDF report included,
+// travel follows the normal rule. Each extra problem on the same visit: +DIAG_EXTRA.
+export const DIAG_EXTRA = 1500;
+export const diagnosis = [
+  { id: 'leak',      price: 2500, th: 'น้ำรั่ว / น้ำซึม',          en: 'Water leak / seepage',
+    scopeTh: '1 บริเวณ เช่น ห้องน้ำ 1 ห้อง หรือฝ้า 1 จุด', scopeEn: 'One area, e.g. one bathroom or one ceiling spot' },
+  { id: 'roof',      price: 3000, th: 'หลังคารั่ว',               en: 'Roof leak',
+    scopeTh: 'หลังคาทั้งหลัง ขึ้นสำรวจหลังคาและใต้หลังคา', scopeEn: 'The whole roof, on top and in the roof space' },
+  { id: 'structure', price: 3500, th: 'โครงสร้างทรุด / แตกร้าว',   en: 'Settlement / structural cracks',
+    scopeTh: 'ทั้งหลัง วัดระดับ แนวดิ่ง และบันทึกรอยร้าว ประเมินโดยวิศวกร', scopeEn: 'Whole property: levels, plumb and crack mapping, assessed by an engineer' },
+  { id: 'electrical',price: 2500, th: 'ระบบไฟฟ้า',                en: 'Electrical system',
+    scopeTh: 'ไฟตก ไฟรั่ว เบรกเกอร์ตัดบ่อย ตรวจตู้ไฟ กันดูด สายดิน เต้ารับ', scopeEn: 'Voltage drops, leakage, tripping breakers: panel, RCD, earthing, outlets' },
+  { id: 'plumbing',  price: 2500, th: 'ระบบประปา',                en: 'Plumbing system',
+    scopeTh: 'แรงดันน้ำ ทดสอบท่อรั่ว และมิเตอร์น้ำ', scopeEn: 'Water pressure, pipe leak test and water meter' },
+  { id: 'damp',      price: 2500, th: 'ความชื้น / เชื้อรา',        en: 'Damp / mould',
+    scopeTh: 'ทั้งห้องหรือทั้งชั้นที่มีปัญหา', scopeEn: 'The whole affected room or floor' },
+];
+export const diagnosisNotes = {
+  th: [
+    'ราคาเดียวกันทั้งคอนโดและบ้าน รวมรายงาน PDF พร้อมแนวทางแก้ไข',
+    `ตรวจหลายปัญหาในครั้งเดียวกัน เรื่องถัดไป +${DIAG_EXTRA.toLocaleString('en-US')} บาทต่อเรื่อง`,
+    'ค่าเดินทางใช้เกณฑ์เดียวกับงานตรวจบ้าน',
+    'ไม่รวมงานรื้อ เจาะ หรือเปิดผิว หากจำเป็นจะแจ้งราคาก่อนทุกครั้ง',
+    'งานโครงสร้างประเมินโดยวิศวกร หากต้องการเอกสารรับรองโครงสร้าง แจ้งราคาแยก',
+    'มีปัญหา 3 เรื่องขึ้นไป แนะนำให้ตรวจทั้งหลังซึ่งคุ้มกว่า',
+    'ทรัพย์เกิน 300 ตร.ม. หรืออาคารพาณิชย์ ประเมินราคาเป็นรายกรณี',
+  ],
+  en: [
+    'Same price for condos and houses; includes the PDF report with repair guidance',
+    `Several problems on one visit: each additional problem +${DIAG_EXTRA.toLocaleString('en-US')} THB`,
+    'Travel charges follow the same rule as our inspections',
+    'Excludes opening up, drilling or removing finishes; we quote before any of that',
+    'Structural problems are assessed by an engineer; a signed structural certificate is quoted separately',
+    'With three or more problems, a full inspection is usually better value',
+    'Properties over 300 sq.m. or commercial buildings are quoted individually',
+  ],
+};
 
 export const customQuote = {
   th: [
